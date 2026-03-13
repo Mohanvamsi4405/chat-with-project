@@ -17,8 +17,9 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from groq import Groq
-from sentence_transformers import SentenceTransformer
 from bs4 import BeautifulSoup
+# SentenceTransformer imported lazily in _get_embedder() to avoid loading
+# PyTorch at startup — caches are pre-built so this never runs on Render.
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -201,13 +202,14 @@ class ProjectIndex:
             if idx >= 0 and score > 0.05
         ]
 
-# Embedder loaded lazily — only when a cache miss occurs
-_embedder: Optional[SentenceTransformer] = None
+# Embedder loaded lazily — only when a cache miss occurs (never on Render with pre-built caches)
+_embedder = None
 
-def _get_embedder() -> SentenceTransformer:
+def _get_embedder():
     global _embedder
     if _embedder is None:
         log.info("Loading embedding model (one-time)…")
+        from sentence_transformers import SentenceTransformer
         _embedder = SentenceTransformer("all-MiniLM-L6-v2")
     return _embedder
 
