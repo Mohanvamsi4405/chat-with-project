@@ -1,6 +1,7 @@
 """
 Project RAG Chat — FastAPI backend
-Indexes source code from portfolio projects and answers questions via Groq LLM.
+Indexes HTML project reports and answers questions via Groq LLM.
+Designed to run self-contained (no sibling repos needed — only reports/ dir).
 """
 import os, re, json, logging
 from pathlib import Path
@@ -24,79 +25,71 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(message)s")
 log = logging.getLogger(__name__)
 
-CACHE_DIR = Path(__file__).parent / "cache"
+# ─────────────────────────── PATHS ───────────────────────────
+BASE      = Path(__file__).parent          # project-rag-chat/
+REPORTS   = BASE / "reports"               # project-rag-chat/reports/
+CACHE_DIR = BASE / "cache"
 CACHE_DIR.mkdir(exist_ok=True)
 
 # ─────────────────────────── CONFIG ───────────────────────────
-BASE = Path(__file__).parent.parent   # d:/Resume_Projects/
-
 PROJECTS = {
     "medibot": {
-        "name": "MediBot",
-        "emoji": "🩺",
-        "desc": "Medical PDF chat assistant using RAG + FAISS + Groq",
-        "path": BASE / "MediBot",
-        "color": "#8b5cf6",
-        "exts": {".py", ".txt", ".md"},
-        "report": "medibot_report.html",
-        "extra_files": ["medibot_report.html"],
+        "name":          "MediBot",
+        "emoji":         "🩺",
+        "desc":          "Medical PDF chat assistant using RAG + FAISS + Groq",
+        "color":         "#8b5cf6",
+        "report":        "medibot_report.html",
+        "include_files": ["medibot_report.html"],
     },
     "mohan-ai": {
-        "name": "Mohan-AI",
-        "emoji": "🤖",
-        "desc": "Full-stack multi-model chat platform (FastAPI + Vanilla JS)",
-        "path": BASE / "Mohan-AI",
-        "color": "#2563eb",
-        "exts": {".py", ".txt", ".md", ".js", ".html"},
-        "exclude_files": {"styles.css"},
-        "report": "mohan_ai_report.html",
-        "extra_files": ["mohan_ai_report.html"],
+        "name":          "Mohan-AI",
+        "emoji":         "🤖",
+        "desc":          "Full-stack multi-model chat platform (FastAPI + Vanilla JS)",
+        "color":         "#2563eb",
+        "report":        "mohan_ai_report.html",
+        "include_files": ["mohan_ai_report.html"],
     },
     "legal": {
-        "name": "LegalEase AI",
-        "emoji": "⚖️",
-        "desc": "Multi-case legal analysis: OCR, voice I/O, auth, RAG",
-        "path": BASE / "Legal-Case-Assistance",
-        "color": "#f78166",
-        "exts": {".py", ".txt", ".md"},
-        "report": "legal_report.html",
-        "extra_files": ["legal_report.html"],
+        "name":          "LegalEase AI",
+        "emoji":         "⚖️",
+        "desc":          "Multi-case legal analysis: OCR, voice I/O, auth, RAG",
+        "color":         "#f78166",
+        "report":        "legal_report.html",
+        "include_files": ["legal_report.html"],
     },
     "vibecode": {
-        "name": "Vibecode",
-        "emoji": "⚡",
-        "desc": "AI-powered code editor with agent, WebSocket execution, Groq LLM",
-        "path": BASE / "vibecode",
-        "color": "#3fb950",
-        "exts": {".py", ".txt", ".md", ".js", ".html"},
-        "exclude_files": {"lucide.js", "style.css"},
-        "report": "vibecode_report.html",
-        "extra_files": ["vibecode_report.html"],
+        "name":          "Vibecode",
+        "emoji":         "⚡",
+        "desc":          "AI-powered code editor with agent, WebSocket execution, Groq LLM",
+        "color":         "#3fb950",
+        "report":        "vibecode_report.html",
+        "include_files": ["vibecode_report.html"],
     },
 }
 
 MODELS = [
-    {"id": "llama-3.3-70b-versatile",                    "name": "Llama 3.3 · 70B Versatile",          "ctx": "100K"},
-    {"id": "llama-3.1-8b-instant",                       "name": "Llama 3.1 · 8B Instant",             "ctx": "500K"},
-    {"id": "meta-llama/llama-4-scout-17b-16e-instruct",  "name": "Llama 4 Scout · 17B",                "ctx": "500K"},
-    {"id": "moonshotai/kimi-k2-instruct",                "name": "Kimi K2 Instruct",                   "ctx": "300K"},
-    {"id": "openai/gpt-oss-120b",                        "name": "GPT OSS · 120B",                     "ctx": "200K"},
-    {"id": "openai/gpt-oss-20b",                         "name": "GPT OSS · 20B",                      "ctx": "200K"},
-    {"id": "qwen/qwen3-32b",                             "name": "Qwen3 · 32B",                        "ctx": "500K"},
-    {"id": "groq/compound",                              "name": "Groq Compound",                      "ctx": "70K"},
-    {"id": "groq/compound-mini",                         "name": "Groq Compound Mini",                 "ctx": "70K"},
-    {"id": "allam-2-7b",                                 "name": "ALLaM 2 · 7B",                       "ctx": "500K"},
+    {"id": "llama-3.3-70b-versatile",                    "name": "Llama 3.3 · 70B Versatile",   "ctx": "100K"},
+    {"id": "llama-3.1-8b-instant",                       "name": "Llama 3.1 · 8B Instant",      "ctx": "500K"},
+    {"id": "meta-llama/llama-4-scout-17b-16e-instruct",  "name": "Llama 4 Scout · 17B",          "ctx": "500K"},
+    {"id": "moonshotai/kimi-k2-instruct",                "name": "Kimi K2 Instruct",             "ctx": "300K"},
+    {"id": "openai/gpt-oss-120b",                        "name": "GPT OSS · 120B",               "ctx": "200K"},
+    {"id": "openai/gpt-oss-20b",                         "name": "GPT OSS · 20B",                "ctx": "200K"},
+    {"id": "qwen/qwen3-32b",                             "name": "Qwen3 · 32B",                  "ctx": "500K"},
+    {"id": "groq/compound",                              "name": "Groq Compound",                "ctx": "70K"},
+    {"id": "groq/compound-mini",                         "name": "Groq Compound Mini",           "ctx": "70K"},
+    {"id": "allam-2-7b",                                 "name": "ALLaM 2 · 7B",                 "ctx": "500K"},
 ]
 
 CHUNK_SIZE    = 900
 CHUNK_OVERLAP = 180
 TOP_K         = 5
-MAX_FILE_KB   = 200   # raised — HTML reports are ~85 KB before stripping
+MAX_FILE_KB   = 300   # HTML reports are ~85 KB before stripping
 
 # ─────────────────────────── TEXT UTILS ───────────────────────────
 def strip_html(html: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup(["script", "style"]): tag.decompose()
+    for tag in soup(["script", "style"]):
+        tag.decompose()
     return re.sub(r"\s{3,}", "\n\n", soup.get_text(" "))
 
 def read_file(path: Path) -> Optional[str]:
@@ -116,7 +109,7 @@ def chunk_text(text: str, source: str):
     chunks = []
     start = 0
     while start < len(text):
-        end = min(start + CHUNK_SIZE, len(text))
+        end  = min(start + CHUNK_SIZE, len(text))
         piece = text[start:end].strip()
         if len(piece) > 120:
             chunks.append({"text": piece, "source": source})
@@ -125,7 +118,6 @@ def chunk_text(text: str, source: str):
 
 # ─────────────────────────── RAG ENGINE ───────────────────────────
 def _fingerprint(files: list[Path]) -> str:
-    """SHA1 of all file mtimes + sizes — changes when source files are edited."""
     h = hashlib.sha1()
     for f in sorted(files):
         try:
@@ -139,35 +131,27 @@ class ProjectIndex:
     def __init__(self, project_id: str, meta: dict):
         self.id     = project_id
         self.meta   = meta
-        self.chunks : list[dict] = []
-        self.index  : Optional[faiss.IndexFlatIP] = None
+        self.chunks: list[dict] = []
+        self.index:  Optional[faiss.IndexFlatIP] = None
         self._load_or_build()
 
     def _cache_paths(self):
         return CACHE_DIR / f"{self.id}.index", CACHE_DIR / f"{self.id}.pkl"
 
     def _collect_files(self) -> list[Path]:
-        base = self.meta["path"]
-        if "include_files" in self.meta:
-            files = [base / f for f in self.meta["include_files"] if (base / f).exists()]
-        else:
-            excluded = self.meta.get("exclude_files", set())
-            files = []
-            for ext in self.meta["exts"]:
-                for f in base.rglob(f"*{ext}"):
-                    if ".git" not in f.parts and "__pycache__" not in f.parts and f.name not in excluded:
-                        files.append(f)
-        # Append extra files (e.g. HTML reports stored at BASE level)
-        for ef in self.meta.get("extra_files", []):
-            p = BASE / ef
-            if p.exists() and p not in files:
+        files = []
+        for fname in self.meta.get("include_files", []):
+            p = REPORTS / fname
+            if p.exists():
                 files.append(p)
+            else:
+                log.warning(f"[{self.id}] report not found: {p}")
         return files
 
     def _load_or_build(self):
         idx_path, pkl_path = self._cache_paths()
         files = self._collect_files()
-        fp = _fingerprint(files)
+        fp    = _fingerprint(files)
 
         # ── Try loading from disk cache ──
         if idx_path.exists() and pkl_path.exists():
@@ -186,13 +170,14 @@ class ProjectIndex:
             content = read_file(f)
             if not content:
                 continue
-            source = str(f.relative_to(BASE)) if f.is_relative_to(BASE) else f.name
-            self.chunks.extend(chunk_text(content, source))
+            self.chunks.extend(chunk_text(content, f.name))
         if not self.chunks:
-            log.warning(f"[{self.id}] no chunks — check paths")
+            log.warning(f"[{self.id}] no chunks — report file missing or unreadable")
             return
-        vecs = embedder.encode([c["text"] for c in self.chunks],
-                               show_progress_bar=False, batch_size=64)
+        vecs = embedder.encode(
+            [c["text"] for c in self.chunks],
+            show_progress_bar=False, batch_size=64
+        )
         vecs = np.array(vecs, dtype="float32")
         faiss.normalize_L2(vecs)
         self.index = faiss.IndexFlatIP(vecs.shape[1])
@@ -216,7 +201,7 @@ class ProjectIndex:
             if idx >= 0 and score > 0.05
         ]
 
-# Embedder is loaded lazily — only when a cache miss requires re-embedding
+# Embedder loaded lazily — only when a cache miss occurs
 _embedder: Optional[SentenceTransformer] = None
 
 def _get_embedder() -> SentenceTransformer:
@@ -242,7 +227,7 @@ class RAGEngine:
 
 # ─────────────────────────── SCHEMAS ───────────────────────────
 class ChatMessage(BaseModel):
-    role: str       # "user" | "assistant"
+    role: str
     content: str
 
 class ChatRequest(BaseModel):
@@ -274,19 +259,18 @@ def get_projects():
             "desc":   meta["desc"],
             "color":  meta["color"],
             "chunks": len(rag.indices[pid].chunks) if rag else 0,
-            "report": meta.get("report"),   # e.g. "medibot_report.html"
+            "report": meta.get("report"),
         }
         for pid, meta in PROJECTS.items()
     ]
 
 @app.get("/reports/{filename}")
 def serve_report(filename: str):
-    """Serve project HTML report files stored at BASE level."""
-    # Only allow the known report filenames — no path traversal
+    """Serve project HTML report files from reports/ directory."""
     allowed = {meta.get("report") for meta in PROJECTS.values() if meta.get("report")}
     if filename not in allowed:
         raise HTTPException(404, "Report not found")
-    path = BASE / filename
+    path = REPORTS / filename
     if not path.exists():
         raise HTTPException(404, "Report file missing")
     return FileResponse(str(path), media_type="text/html")
@@ -321,7 +305,7 @@ If the context does not fully cover the question, answer from your knowledge of 
 =================================================
 """
 
-    # 2. Build message list (last 8 turns to stay within context)
+    # 2. Build message list (last 8 turns)
     messages = [{"role": "system", "content": system_prompt}]
     for m in req.history[-8:]:
         messages.append({"role": m.role, "content": m.content})
@@ -330,7 +314,7 @@ If the context does not fully cover the question, answer from your knowledge of 
     # 3. Call Groq
     try:
         client = Groq(api_key=req.api_key)
-        resp = client.chat.completions.create(
+        resp   = client.chat.completions.create(
             model=req.model_id,
             messages=messages,
             temperature=0.3,
@@ -354,5 +338,5 @@ def get_config():
 def health():
     return {"status": "ok", "projects": list(PROJECTS.keys())}
 
-# Serve frontend
-app.mount("/", StaticFiles(directory=str(Path(__file__).parent), html=True), name="static")
+# Serve frontend (must be last)
+app.mount("/", StaticFiles(directory=str(BASE), html=True), name="static")

@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mohan AI — Interview Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0d1117;
+    --surface:   #161b22;
+    --surface2:  #21262d;
+    --border:    #30363d;
+    --text:      #e6edf3;
+    --muted:     #8b949e;
+    --blue:      #2563eb;
+    --blue-dim:  #1d4ed8;
+    --green:     #3fb950;
+    --yellow:    #d29922;
+    --red:       #f85149;
+    --purple:    #bc8cff;
+    --cyan:      #39d0d8;
+    --orange:    #f0883e;
+    --font-text: 'Inter', system-ui, sans-serif;
+    --font-code: 'Fira Code', 'Cascadia Code', monospace;
+    --sidebar-w: 260px;
+    --radius:    8px;
+    --radius-sm: 4px;
+    --transition: 0.2s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-text);
+    font-size: 15px;
+    line-height: 1.65;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ─── SCROLLBAR ─────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* ─── SIDEBAR ───────────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 22px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-logo .logo-badge svg { width: 14px; height: 14px; }
+
+  .sidebar-logo p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 16px 20px 6px;
+  }
+
+  nav ul { list-style: none; padding: 0 8px; }
+
+  nav ul li a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  nav ul li a:hover,
+  nav ul li a.active {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  nav ul li a.active { color: var(--blue); font-weight: 500; }
+
+  nav ul li a .nav-num {
+    font-size: 10px;
+    font-family: var(--font-code);
+    color: var(--border);
+    min-width: 16px;
+  }
+
+  nav ul li a.active .nav-num { color: var(--blue); }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .sidebar-footer a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  /* ─── MAIN CONTENT ──────────────────────────────── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 48px 52px;
+    max-width: calc(100vw - var(--sidebar-w));
+  }
+
+  /* ─── SECTIONS ──────────────────────────────────── */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: var(--font-code);
+    font-size: 11px;
+    color: var(--blue);
+    background: rgba(37,99,235,0.12);
+    border: 1px solid rgba(37,99,235,0.25);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  /* ─── HERO CARD ─────────────────────────────────── */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), #7c3aed, var(--cyan));
+  }
+
+  .hero-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .hero-card .tagline {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .chip-blue { background: rgba(37,99,235,0.15); color: #60a5fa; border: 1px solid rgba(37,99,235,0.3); }
+  .chip-green { background: rgba(63,185,80,0.12); color: var(--green); border: 1px solid rgba(63,185,80,0.25); }
+  .chip-purple { background: rgba(188,140,255,0.12); color: var(--purple); border: 1px solid rgba(188,140,255,0.25); }
+  .chip-orange { background: rgba(240,136,62,0.12); color: var(--orange); border: 1px solid rgba(240,136,62,0.25); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .info-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .info-block .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .info-block .value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .info-block a { color: var(--blue); text-decoration: none; }
+  .info-block a:hover { text-decoration: underline; }
+
+  /* ─── TABLES ─────────────────────────────────────── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  thead tr {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface); }
+
+  tbody td {
+    padding: 10px 16px;
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  td code, th code {
+    font-family: var(--font-code);
+    font-size: 12px;
+    background: var(--surface2);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--cyan);
+  }
+
+  .method-get  { color: var(--green);  font-weight: 600; font-family: var(--font-code); font-size: 12px; }
+  .method-post { color: var(--orange); font-weight: 600; font-family: var(--font-code); font-size: 12px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .badge-blue   { background: rgba(37,99,235,0.15);  color: #60a5fa; }
+  .badge-green  { background: rgba(63,185,80,0.12);  color: var(--green); }
+  .badge-purple { background: rgba(188,140,255,0.12); color: var(--purple); }
+  .badge-yellow { background: rgba(210,153,34,0.15); color: var(--yellow); }
+  .badge-cyan   { background: rgba(57,208,216,0.12); color: var(--cyan); }
+  .badge-muted  { background: var(--surface2); color: var(--muted); }
+
+  /* ─── CODE BLOCKS ───────────────────────────────── */
+  .code-block {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 16px 0;
+    overflow: hidden;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .code-lang {
+    font-family: var(--font-code);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-text);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .copy-btn:hover { background: var(--surface); color: var(--text); border-color: var(--muted); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+  .copy-btn svg { width: 11px; height: 11px; }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: var(--font-code);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    tab-size: 4;
+  }
+
+  /* ─── SYNTAX HIGHLIGHTING ───────────────────────── */
+  .kw   { color: #ff7b72; }  /* keywords: def, class, async, return, if, for, await */
+  .kw2  { color: #f47067; }  /* import, from, as */
+  .cls  { color: #ffa657; }  /* class names / decorators */
+  .fn   { color: #d2a8ff; }  /* function names */
+  .str  { color: #a5d6ff; }  /* strings */
+  .strg { color: #79c0ff; }  /* string that's more prominent */
+  .num  { color: #79c0ff; }  /* numbers */
+  .cmt  { color: #8b949e; font-style: italic; }  /* comments */
+  .dec  { color: #ffa657; }  /* decorators */
+  .pun  { color: #e6edf3; }  /* punctuation */
+  .op   { color: #ff7b72; }  /* operators */
+  .var  { color: #e6edf3; }  /* variables */
+  .prop { color: #79c0ff; }  /* object props / params */
+  .type { color: #ffa657; }  /* types */
+  .val  { color: #a5d6ff; }  /* values */
+  .jskey { color: #ff7b72; } /* JS keywords */
+  .jscl  { color: #ffa657; } /* JS class */
+  .jsfn  { color: #d2a8ff; } /* JS function names */
+  .jsstr { color: #a5d6ff; } /* JS strings */
+  .jsnum { color: #79c0ff; } /* JS numbers */
+  .jscmt { color: #8b949e; font-style: italic; }
+  .jsprop{ color: #e6edf3; }
+  .bash-cmd { color: var(--green); }
+  .bash-flag{ color: var(--orange); }
+  .bash-cmt { color: #8b949e; font-style: italic; }
+
+  /* ─── ARCHITECTURE DIAGRAM ──────────────────────── */
+  .arch-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .arch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .arch-header span {
+    font-family: var(--font-code);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  pre.arch-pre {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .arch-label   { color: var(--muted); }
+  .arch-box     { color: var(--cyan); }
+  .arch-arrow   { color: var(--blue); }
+  .arch-route   { color: var(--green); font-family: var(--font-code); }
+  .arch-service { color: var(--purple); }
+
+  /* ─── FLOW STEPS ─────────────────────────────────── */
+  .flow-steps { display: flex; flex-direction: column; gap: 0; }
+
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 44px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .step-num {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .step-content { padding-top: 5px; }
+  .step-content strong { color: var(--text); font-size: 14px; }
+  .step-content p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .step-content code {
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--cyan);
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* ─── FILE UPLOAD TABLE ─────────────────────────── */
+  .upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .upload-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .upload-card .uc-type {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .uc-icon { font-size: 16px; }
+  .upload-card .uc-exts { font-size: 11px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-code); }
+  .upload-card .uc-limit { font-size: 11px; color: var(--yellow); font-weight: 500; }
+  .upload-card .uc-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ─── Q&A CARDS ─────────────────────────────────── */
+  .qa-list { display: flex; flex-direction: column; gap: 18px; }
+
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .qa-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .qa-q-badge {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(37,99,235,0.2);
+    border: 1px solid rgba(37,99,235,0.4);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .qa-q-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .qa-answer {
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .qa-a-badge {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(63,185,80,0.15);
+    border: 1px solid rgba(63,185,80,0.3);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .qa-a-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .qa-a-text strong { color: var(--text); }
+  .qa-a-text code {
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--cyan);
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* ─── LIMITATIONS ───────────────────────────────── */
+  .limit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .limit-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: var(--muted);
+    border-left: 3px solid;
+  }
+
+  .limit-item.warn { border-left-color: var(--yellow); }
+  .limit-item.improve { border-left-color: var(--green); }
+
+  .limit-item .li-icon { font-size: 15px; flex-shrink: 0; }
+  .limit-item strong { color: var(--text); }
+
+  /* ─── DEPLOYMENT SECTION ────────────────────────── */
+  .deploy-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .deploy-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .deploy-chip .dc-label { color: var(--muted); font-size: 11px; }
+  .deploy-chip a { color: var(--blue); text-decoration: none; font-size: 13px; }
+
+  /* ─── DESIGN SYSTEM ─────────────────────────────── */
+  .design-colors {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .color-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .swatch-box {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .swatch-label { font-size: 10px; color: var(--muted); font-family: var(--font-code); }
+
+  /* ─── BACK TO TOP ───────────────────────────────── */
+  #back-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 40px;
+    height: 40px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: opacity var(--transition), transform var(--transition), background var(--transition);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  #back-top.visible { opacity: 1; pointer-events: all; }
+  #back-top:hover { background: var(--blue-dim); transform: translateY(-2px); }
+  #back-top svg { width: 16px; height: 16px; }
+
+  /* ─── MISC ──────────────────────────────────────── */
+  .subsection-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 22px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .subsection-title::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+
+  p { color: var(--muted); margin-bottom: 12px; }
+
+  .text-green { color: var(--green); }
+  .text-blue  { color: #60a5fa; }
+  .text-muted { color: var(--muted); }
+  .font-code  { font-family: var(--font-code); }
+
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #main { margin-left: 0; padding: 28px 20px; max-width: 100vw; }
+    .limit-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════════════════ -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8z" fill="currentColor" opacity=".4"/>
+        <path d="M6.5 5.5a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM5 9.75A3.75 3.75 0 018.75 6h.5A3.75 3.75 0 0113 9.75v.5a.75.75 0 01-.75.75H3.75A.75.75 0 013 10.25v-.5z" fill="currentColor"/>
+      </svg>
+      Mohan AI
+    </div>
+    <p>Interview Reference<br/>Full-stack AI Chat Platform</p>
+  </div>
+
+  <div class="nav-label">Contents</div>
+  <nav>
+    <ul>
+      <li><a href="#s1"><span class="nav-num">01</span>Project Overview</a></li>
+      <li><a href="#s2"><span class="nav-num">02</span>Tech Stack</a></li>
+      <li><a href="#s3"><span class="nav-num">03</span>Architecture</a></li>
+      <li><a href="#s4"><span class="nav-num">04</span>API Endpoints</a></li>
+      <li><a href="#s5"><span class="nav-num">05</span>Supported Models</a></li>
+      <li><a href="#s6"><span class="nav-num">06</span>Key Code Snippets</a></li>
+      <li><a href="#s7"><span class="nav-num">07</span>Chat Flow</a></li>
+      <li><a href="#s8"><span class="nav-num">08</span>File Upload</a></li>
+      <li><a href="#s9"><span class="nav-num">09</span>Deployment</a></li>
+      <li><a href="#s10"><span class="nav-num">10</span>Design System</a></li>
+      <li><a href="#s11"><span class="nav-num">11</span>Interview Q&amp;A</a></li>
+      <li><a href="#s12"><span class="nav-num">12</span>Limitations</a></li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="https://github.com/Mohanvamsi4405/Mohan-AI" target="_blank">github.com/Mohanvamsi4405/Mohan-AI</a><br/>
+    <span style="margin-top:4px;display:block;">Mohan Vamsi &mdash; Interview Prep</span>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- ── Section 1: Project Overview ── -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Project Overview</h2>
+    </div>
+
+    <div class="hero-card">
+      <h3>Mohan AI Chat Platform</h3>
+      <p class="tagline">A full-stack, production-deployed multi-model AI chat platform built from scratch.</p>
+      <div class="hero-meta">
+        <span class="meta-chip chip-blue">15+ AI Models</span>
+        <span class="meta-chip chip-green">File Upload</span>
+        <span class="meta-chip chip-purple">Audio Transcription</span>
+        <span class="meta-chip chip-orange">Deployed on Render</span>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-block">
+        <div class="label">Project Name</div>
+        <div class="value">Mohan AI Chat Platform</div>
+      </div>
+      <div class="info-block">
+        <div class="label">Backend</div>
+        <div class="value">FastAPI + Uvicorn</div>
+      </div>
+      <div class="info-block">
+        <div class="label">Frontend</div>
+        <div class="value">Vanilla JS ES6+ (1086 lines)</div>
+      </div>
+      <div class="info-block">
+        <div class="label">LLM Provider</div>
+        <div class="value">Groq (via LangChain)</div>
+      </div>
+      <div class="info-block">
+        <div class="label">Live URL</div>
+        <div class="value"><a href="https://mohan-ai-1.onrender.com" target="_blank">mohan-ai-1.onrender.com</a></div>
+      </div>
+      <div class="info-block">
+        <div class="label">GitHub</div>
+        <div class="value"><a href="https://github.com/Mohanvamsi4405/Mohan-AI" target="_blank">Mohanvamsi4405/Mohan-AI</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 2: Tech Stack ── -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Tech Stack</h2>
+    </div>
+
+    <div class="subsection-title">Backend</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Version</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>fastapi</code></td><td><span class="badge badge-blue">0.111.0</span></td><td>Web framework — async routes, dependency injection, auto OpenAPI docs</td></tr>
+          <tr><td><code>uvicorn</code></td><td><span class="badge badge-blue">0.30.1</span></td><td>ASGI server — runs the async FastAPI app</td></tr>
+          <tr><td><code>langchain-groq</code></td><td><span class="badge badge-blue">0.3.8</span></td><td>LLM integration — <code>ChatGroq</code> wrapper for Groq inference</td></tr>
+          <tr><td><code>groq</code></td><td><span class="badge badge-blue">0.31.1</span></td><td>Direct Groq SDK — used for Whisper audio transcription</td></tr>
+          <tr><td><code>PyPDF2</code></td><td><span class="badge badge-blue">3.0.1</span></td><td>PDF text extraction — first 5 pages, up to 2000 chars</td></tr>
+          <tr><td><code>pydantic</code></td><td><span class="badge badge-blue">2.11.5</span></td><td>Data validation — request/response models with type enforcement</td></tr>
+          <tr><td><code>python-dotenv</code></td><td><span class="badge badge-blue">1.0.1</span></td><td>Env management — loads <code>GROQ_API_KEY</code> from <code>.env</code></td></tr>
+          <tr><td><code>gunicorn</code></td><td><span class="badge badge-green">prod</span></td><td>Production server — 4 workers with UvicornWorker</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection-title" style="margin-top:22px;">Frontend</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Technology</th><th>Version</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vanilla JavaScript</td><td><span class="badge badge-purple">ES6+</span></td><td>1086-line single file — state, UI, requests, animations</td></tr>
+          <tr><td><code>marked.js</code></td><td><span class="badge badge-purple">12.0.0</span></td><td>Markdown rendering — parses AI response to HTML</td></tr>
+          <tr><td>HTML5 + CSS3</td><td><span class="badge badge-muted">—</span></td><td>CSS variables, dark mode, responsive layout</td></tr>
+          <tr><td>Fetch API</td><td><span class="badge badge-muted">native</span></td><td>HTTP requests to FastAPI backend</td></tr>
+          <tr><td>AbortController</td><td><span class="badge badge-muted">native</span></td><td>Timeout control — cancels requests after 15 seconds</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Section 3: Architecture ── -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Architecture Overview</h2>
+    </div>
+
+    <div class="arch-wrap">
+      <div class="arch-header">
+        <span>system-diagram.txt</span>
+        <span>Frontend → Backend</span>
+      </div>
+      <pre class="arch-pre" style="padding:20px 24px;">
+<span class="arch-label">Frontend (Vanilla JS)          Backend (FastAPI)</span>
+<span class="arch-box">┌──────────────────┐          ┌──────────────────────┐</span>
+<span class="arch-box">│</span> <span class="text-blue">Model Selector</span>   <span class="arch-box">│</span><span class="arch-arrow">──GET────▶</span><span class="arch-box">│</span> <span class="arch-route">/api/models</span>          <span class="arch-box">│</span>
+<span class="arch-box">│</span> <span class="text-blue">Chat Interface</span>   <span class="arch-box">│</span><span class="arch-arrow">──POST───▶</span><span class="arch-box">│</span> <span class="arch-route">/api/chat</span>             <span class="arch-box">│</span>
+<span class="arch-box">│</span> <span class="text-blue">File Upload</span>      <span class="arch-box">│</span><span class="arch-arrow">──POST───▶</span><span class="arch-box">│</span> <span class="arch-route">/api/upload_and_chat</span>  <span class="arch-box">│</span>
+<span class="arch-box">│</span> <span class="text-blue">Audio Record</span>     <span class="arch-box">│</span><span class="arch-arrow">──POST───▶</span><span class="arch-box">│</span> <span class="arch-route">/api/transcribe</span>       <span class="arch-box">│</span>
+<span class="arch-box">│</span> <span class="text-blue">RequestManager</span>   <span class="arch-box">│</span>          <span class="arch-box">│</span> <span class="arch-service">LangChain-Groq</span>        <span class="arch-box">│</span>
+<span class="arch-box">│</span> <span class="text-blue">AbortController</span>  <span class="arch-box">│</span>          <span class="arch-box">│</span> <span class="arch-service">ChatGroq LLM</span>          <span class="arch-box">│</span>
+<span class="arch-box">└──────────────────┘          └──────────────────────┘</span>
+</pre>
+    </div>
+
+    <div class="subsection-title">Request Lifecycle</div>
+    <p>All requests are stateless on the backend. The frontend sends the last 10 messages as history with every POST to <code>/api/chat</code>. Files are sent as <code>multipart/form-data</code>. The backend processes inline and returns a full response (no streaming).</p>
+  </section>
+
+  <!-- ── Section 4: API Endpoints ── -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>All API Endpoints</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Request Body</th>
+            <th>Response</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method-get">GET</span></td>
+            <td><code>/api/models</code></td>
+            <td><span class="text-muted">—</span></td>
+            <td><code>ModelInfo[]</code></td>
+            <td>List all 15 AI models with metadata</td>
+          </tr>
+          <tr>
+            <td><span class="method-post">POST</span></td>
+            <td><code>/api/chat</code></td>
+            <td><code>ChatRequest</code></td>
+            <td><code>ChatResponse</code></td>
+            <td>Text chat with conversation history (last 10 turns)</td>
+          </tr>
+          <tr>
+            <td><span class="method-post">POST</span></td>
+            <td><code>/api/upload_and_chat</code></td>
+            <td><code>multipart/form-data</code></td>
+            <td><code>ChatResponse</code></td>
+            <td>File + message — extracts content, injects as context</td>
+          </tr>
+          <tr>
+            <td><span class="method-post">POST</span></td>
+            <td><code>/api/transcribe</code></td>
+            <td><code>FormData (audio)</code></td>
+            <td><code>{transcription: str}</code></td>
+            <td>Whisper STT — converts audio to text</td>
+          </tr>
+          <tr>
+            <td><span class="method-post">POST</span></td>
+            <td><code>/api/summarize</code></td>
+            <td><code>multipart/form-data</code></td>
+            <td><code>{summary: str}</code></td>
+            <td>Summarize uploaded file content</td>
+          </tr>
+          <tr>
+            <td><span class="method-get">GET</span></td>
+            <td><code>/health</code></td>
+            <td><span class="text-muted">—</span></td>
+            <td><code>{status: "ok"}</code></td>
+            <td>Health check — used by Render for uptime monitoring</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Section 5: Models ── -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Supported Models (15+)</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Model ID</th>
+            <th>Provider</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td><code>deepseek-r1-distill-llama-70b</code></td><td><span class="badge badge-cyan">DeepSeek</span></td><td>Reasoning</td></tr>
+          <tr><td>02</td><td><code>llama-3.3-70b-versatile</code></td><td><span class="badge badge-blue">Meta</span></td><td>General</td></tr>
+          <tr><td>03</td><td><code>llama-3.1-8b-instant</code></td><td><span class="badge badge-blue">Meta</span></td><td>Fast / Lightweight</td></tr>
+          <tr><td>04</td><td><code>gemma2-9b-it</code></td><td><span class="badge badge-yellow">Google</span></td><td>General</td></tr>
+          <tr><td>05</td><td><code>meta-llama/llama-4-maverick</code></td><td><span class="badge badge-blue">Meta</span></td><td>Advanced</td></tr>
+          <tr><td>06</td><td><code>meta-llama/llama-4-scout</code></td><td><span class="badge badge-blue">Meta</span></td><td>Scout Edition</td></tr>
+          <tr><td>07</td><td><code>openai/gpt-oss-120b</code></td><td><span class="badge badge-green">OpenAI</span></td><td>Large OSS</td></tr>
+          <tr><td>08</td><td><code>openai/gpt-oss-20b</code></td><td><span class="badge badge-green">OpenAI</span></td><td>Compact OSS</td></tr>
+          <tr><td>09</td><td><code>qwen/qwen3-32b</code></td><td><span class="badge badge-orange">Alibaba</span></td><td>General</td></tr>
+          <tr><td>10</td><td><code>moonshotai/kimi-k2-instruct</code></td><td><span class="badge badge-purple">Moonshot</span></td><td>Instruct</td></tr>
+          <tr><td>11</td><td><code>groq/compound</code></td><td><span class="badge badge-cyan">Groq</span></td><td>Compound System</td></tr>
+          <tr><td>12</td><td><code>groq/compound-mini</code></td><td><span class="badge badge-cyan">Groq</span></td><td>Compact Compound</td></tr>
+          <tr><td>13</td><td><code>whisper-large-v3</code></td><td><span class="badge badge-cyan">Groq/OpenAI</span></td><td>Speech-to-Text</td></tr>
+          <tr><td>14</td><td><code>whisper-large-v3-turbo</code></td><td><span class="badge badge-cyan">Groq/OpenAI</span></td><td>Fast STT</td></tr>
+          <tr><td>15+</td><td><span class="text-muted font-code">...additional models</span></td><td><span class="badge badge-muted">Various</span></td><td>Expanding library</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Section 6: Code Snippets ── -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Key Code Snippets</h2>
+    </div>
+
+    <!-- Pydantic Models -->
+    <div class="subsection-title">Pydantic Models</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">python — models.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="kw2">from</span> <span class="var">pydantic</span> <span class="kw2">import</span> <span class="cls">BaseModel</span><span class="pun">,</span> <span class="cls">Field</span>
+<span class="kw2">from</span> <span class="var">datetime</span> <span class="kw2">import</span> <span class="cls">datetime</span>
+<span class="kw2">from</span> <span class="var">typing</span> <span class="kw2">import</span> <span class="cls">Optional</span><span class="pun">,</span> <span class="cls">List</span>
+
+<span class="kw">class</span> <span class="cls">ChatMessage</span><span class="pun">(</span><span class="cls">BaseModel</span><span class="pun">):</span>
+    <span class="prop">role</span><span class="pun">:</span> <span class="type">str</span>
+    <span class="prop">content</span><span class="pun">:</span> <span class="type">str</span>
+    <span class="prop">timestamp</span><span class="pun">:</span> <span class="cls">datetime</span> <span class="op">=</span> <span class="cls">Field</span><span class="pun">(</span><span class="prop">default_factory</span><span class="op">=</span><span class="cls">datetime</span><span class="pun">.</span><span class="fn">now</span><span class="pun">)</span>
+
+<span class="kw">class</span> <span class="cls">ChatRequest</span><span class="pun">(</span><span class="cls">BaseModel</span><span class="pun">):</span>
+    <span class="prop">message</span><span class="pun">:</span> <span class="type">str</span>
+    <span class="prop">model_id</span><span class="pun">:</span> <span class="type">str</span>
+    <span class="prop">conversation_id</span><span class="pun">:</span> <span class="cls">Optional</span><span class="pun">[</span><span class="type">str</span><span class="pun">]</span> <span class="op">=</span> <span class="kw">None</span>
+    <span class="prop">history</span><span class="pun">:</span> <span class="cls">List</span><span class="pun">[</span><span class="cls">ChatMessage</span><span class="pun">]</span> <span class="op">=</span> <span class="pun">[]</span>
+
+<span class="kw">class</span> <span class="cls">ChatResponse</span><span class="pun">(</span><span class="cls">BaseModel</span><span class="pun">):</span>
+    <span class="prop">response</span><span class="pun">:</span> <span class="cls">ChatMessage</span>
+    <span class="prop">conversation_id</span><span class="pun">:</span> <span class="type">str</span>
+    <span class="prop">model_used</span><span class="pun">:</span> <span class="type">str</span></pre>
+    </div>
+
+    <!-- Chat Endpoint -->
+    <div class="subsection-title">Chat Endpoint</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">python — app.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="dec">@app</span><span class="pun">.</span><span class="fn">post</span><span class="pun">(</span><span class="str">"/api/chat"</span><span class="pun">,</span> <span class="prop">response_model</span><span class="op">=</span><span class="cls">ChatResponse</span><span class="pun">)</span>
+<span class="kw">async def</span> <span class="fn">chat</span><span class="pun">(</span><span class="prop">request</span><span class="pun">:</span> <span class="cls">ChatRequest</span><span class="pun">):</span>
+    <span class="var">llm</span> <span class="op">=</span> <span class="cls">ChatGroq</span><span class="pun">(</span>
+        <span class="prop">model</span><span class="op">=</span><span class="var">request</span><span class="pun">.</span><span class="prop">model_id</span><span class="pun">,</span>
+        <span class="prop">temperature</span><span class="op">=</span><span class="num">0.1</span><span class="pun">,</span>
+        <span class="prop">api_key</span><span class="op">=</span><span class="var">GROQ_API_KEY</span>
+    <span class="pun">)</span>
+
+    <span class="var">messages_list</span> <span class="op">=</span> <span class="pun">[(</span><span class="str">"system"</span><span class="pun">,</span> <span class="str">"You are a direct, final-output-only AI..."</span><span class="pun">)]</span>
+    <span class="kw">for</span> <span class="var">msg</span> <span class="kw">in</span> <span class="var">request</span><span class="pun">.</span><span class="prop">history</span><span class="pun">[-</span><span class="num">10</span><span class="pun">:]:</span>   <span class="cmt"># last 10 turns only</span>
+        <span class="var">messages_list</span><span class="pun">.</span><span class="fn">append</span><span class="pun">((</span><span class="var">msg</span><span class="pun">.</span><span class="prop">role</span><span class="pun">,</span> <span class="var">msg</span><span class="pun">.</span><span class="prop">content</span><span class="pun">))</span>
+    <span class="var">messages_list</span><span class="pun">.</span><span class="fn">append</span><span class="pun">((</span><span class="str">"human"</span><span class="pun">,</span> <span class="var">request</span><span class="pun">.</span><span class="prop">message</span><span class="pun">))</span>
+
+    <span class="var">response</span> <span class="op">=</span> <span class="var">llm</span><span class="pun">.</span><span class="fn">invoke</span><span class="pun">(</span><span class="var">messages_list</span><span class="pun">)</span>
+    <span class="kw">return</span> <span class="cls">ChatResponse</span><span class="pun">(</span>
+        <span class="prop">response</span><span class="op">=</span><span class="cls">ChatMessage</span><span class="pun">(</span>
+            <span class="prop">role</span><span class="op">=</span><span class="str">"assistant"</span><span class="pun">,</span>
+            <span class="prop">content</span><span class="op">=</span><span class="fn">format_ai_response</span><span class="pun">(</span><span class="var">response</span><span class="pun">.</span><span class="prop">content</span><span class="pun">)</span>
+        <span class="pun">),</span>
+        <span class="prop">conversation_id</span><span class="op">=</span><span class="var">request</span><span class="pun">.</span><span class="prop">conversation_id</span> <span class="kw">or</span> <span class="fn">f</span><span class="str">"conv_{int(time.time())}"</span><span class="pun">,</span>
+        <span class="prop">model_used</span><span class="op">=</span><span class="var">request</span><span class="pun">.</span><span class="prop">model_id</span>
+    <span class="pun">)</span></pre>
+    </div>
+
+    <!-- File Processing -->
+    <div class="subsection-title">File Processing</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">python — app.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="kw">async def</span> <span class="fn">process_file_content</span><span class="pun">(</span><span class="prop">file_content</span><span class="pun">,</span> <span class="prop">file_type</span><span class="pun">,</span> <span class="prop">model_id</span><span class="pun">):</span>
+    <span class="kw">if</span> <span class="str">"pdf"</span> <span class="kw">in</span> <span class="var">file_type</span><span class="pun">:</span>
+        <span class="var">reader</span> <span class="op">=</span> <span class="cls">PdfReader</span><span class="pun">(</span><span class="var">io</span><span class="pun">.</span><span class="cls">BytesIO</span><span class="pun">(</span><span class="var">file_content</span><span class="pun">))</span>
+        <span class="var">text</span> <span class="op">=</span> <span class="str">""</span>
+        <span class="kw">for</span> <span class="var">page</span> <span class="kw">in</span> <span class="var">reader</span><span class="pun">.</span><span class="prop">pages</span><span class="pun">[:</span><span class="num">5</span><span class="pun">]:</span>  <span class="cmt"># First 5 pages only</span>
+            <span class="var">text</span> <span class="op">+=</span> <span class="var">page</span><span class="pun">.</span><span class="fn">extract_text</span><span class="pun">()</span> <span class="kw">or</span> <span class="str">""</span>
+        <span class="kw">return</span> <span class="fn">f</span><span class="str">"PDF content (first 2000 chars): {text[:2000]}"</span>
+    <span class="kw">elif</span> <span class="str">"text"</span> <span class="kw">in</span> <span class="var">file_type</span><span class="pun">:</span>
+        <span class="kw">return</span> <span class="fn">f</span><span class="str">"Text content: {file_content.decode('utf-8', errors='ignore')[:2000]}"</span>
+    <span class="kw">elif</span> <span class="str">"image"</span> <span class="kw">in</span> <span class="var">file_type</span><span class="pun">:</span>
+        <span class="kw">return</span> <span class="str">"Image uploaded. Describe what you want to know about it."</span></pre>
+    </div>
+
+    <!-- Audio Transcription -->
+    <div class="subsection-title">Audio Transcription</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">python — app.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="dec">@app</span><span class="pun">.</span><span class="fn">post</span><span class="pun">(</span><span class="str">"/api/transcribe"</span><span class="pun">)</span>
+<span class="kw">async def</span> <span class="fn">transcribe</span><span class="pun">(</span><span class="prop">audio_file</span><span class="pun">:</span> <span class="cls">UploadFile</span> <span class="op">=</span> <span class="cls">File</span><span class="pun">(</span><span class="pun">...</span><span class="pun">)):</span>
+    <span class="kw">if</span> <span class="var">audio_file</span><span class="pun">.</span><span class="prop">size</span> <span class="op">&gt;</span> <span class="num">25</span> <span class="op">*</span> <span class="num">1024</span> <span class="op">*</span> <span class="num">1024</span><span class="pun">:</span>
+        <span class="kw">raise</span> <span class="cls">HTTPException</span><span class="pun">(</span><span class="num">400</span><span class="pun">,</span> <span class="str">"Audio file exceeds 25MB limit"</span><span class="pun">)</span>
+
+    <span class="var">client</span> <span class="op">=</span> <span class="cls">Groq</span><span class="pun">(</span><span class="prop">api_key</span><span class="op">=</span><span class="var">GROQ_API_KEY</span><span class="pun">)</span>
+    <span class="var">audio_stream</span> <span class="op">=</span> <span class="var">io</span><span class="pun">.</span><span class="cls">BytesIO</span><span class="pun">(</span><span class="kw">await</span> <span class="var">audio_file</span><span class="pun">.</span><span class="fn">read</span><span class="pun">())</span>
+    <span class="var">audio_stream</span><span class="pun">.</span><span class="prop">name</span> <span class="op">=</span> <span class="var">audio_file</span><span class="pun">.</span><span class="prop">filename</span>
+
+    <span class="var">transcription</span> <span class="op">=</span> <span class="var">client</span><span class="pun">.</span><span class="prop">audio</span><span class="pun">.</span><span class="prop">transcriptions</span><span class="pun">.</span><span class="fn">create</span><span class="pun">(</span>
+        <span class="prop">file</span><span class="op">=</span><span class="var">audio_stream</span><span class="pun">,</span>
+        <span class="prop">model</span><span class="op">=</span><span class="str">"whisper-large-v3-turbo"</span>
+    <span class="pun">)</span>
+    <span class="kw">return</span> <span class="pun">{</span><span class="str">"transcription"</span><span class="pun">:</span> <span class="var">transcription</span><span class="pun">.</span><span class="prop">text</span><span class="pun">}</span></pre>
+    </div>
+
+    <!-- RequestManager -->
+    <div class="subsection-title">Frontend — RequestManager</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">javascript — main.js</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="jskey">class</span> <span class="jscl">RequestManager</span> <span class="pun">{</span>
+    <span class="jskey">async</span> <span class="jsfn">makeRequest</span><span class="pun">(</span><span class="prop">key</span><span class="pun">,</span> <span class="prop">requestFn</span><span class="pun">,</span> <span class="prop">options</span> <span class="op">=</span> <span class="pun">{}) {</span>
+        <span class="jskey">const</span> <span class="var">controller</span> <span class="op">=</span> <span class="jskey">new</span> <span class="jscl">AbortController</span><span class="pun">();</span>
+        <span class="jskey">const</span> <span class="var">timeout</span> <span class="op">=</span> <span class="var">options</span><span class="pun">.</span><span class="prop">timeout</span> <span class="op">||</span> <span class="jsnum">15000</span><span class="pun">;</span>  <span class="jscmt">// 15s default</span>
+
+        <span class="jskey">const</span> <span class="var">timeoutId</span> <span class="op">=</span> <span class="jsfn">setTimeout</span><span class="pun">(()</span> <span class="op">=&gt;</span> <span class="var">controller</span><span class="pun">.</span><span class="jsfn">abort</span><span class="pun">(),</span> <span class="var">timeout</span><span class="pun">);</span>
+
+        <span class="jskey">try</span> <span class="pun">{</span>
+            <span class="jskey">return await</span> <span class="jsfn">requestFn</span><span class="pun">(</span><span class="var">controller</span><span class="pun">.</span><span class="prop">signal</span><span class="pun">);</span>
+        <span class="pun">}</span> <span class="jskey">catch</span> <span class="pun">(</span><span class="var">err</span><span class="pun">) {</span>
+            <span class="jskey">if</span> <span class="pun">(</span><span class="var">err</span><span class="pun">.</span><span class="prop">name</span> <span class="op">===</span> <span class="jsstr">'AbortError'</span><span class="pun">)</span>
+                <span class="jskey">throw new</span> <span class="jscl">Error</span><span class="pun">(</span><span class="jsstr">'Request timed out after 15 seconds'</span><span class="pun">);</span>
+            <span class="jskey">throw</span> <span class="var">err</span><span class="pun">;</span>
+        <span class="pun">}</span> <span class="jskey">finally</span> <span class="pun">{</span>
+            <span class="jsfn">clearTimeout</span><span class="pun">(</span><span class="var">timeoutId</span><span class="pun">);</span>
+        <span class="pun">}</span>
+    <span class="pun">}</span>
+<span class="pun">}</span></pre>
+    </div>
+
+    <!-- Streaming Animation -->
+    <div class="subsection-title">Frontend — Streaming Animation</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">javascript — main.js</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="jskey">async</span> <span class="jsfn">_streamMessage</span><span class="pun">(</span><span class="prop">type</span><span class="pun">,</span> <span class="prop">content</span><span class="pun">) {</span>
+    <span class="jskey">return new</span> <span class="jscl">Promise</span><span class="pun">(</span><span class="prop">resolve</span> <span class="op">=&gt;</span> <span class="pun">{</span>
+        <span class="jskey">let</span> <span class="var">i</span> <span class="op">=</span> <span class="jsnum">0</span><span class="pun">;</span>
+        <span class="jskey">const</span> <span class="var">typeWriter</span> <span class="op">=</span> <span class="pun">()</span> <span class="op">=&gt;</span> <span class="pun">{</span>
+            <span class="jskey">if</span> <span class="pun">(</span><span class="var">i</span> <span class="op">&lt;</span> <span class="var">content</span><span class="pun">.</span><span class="prop">length</span><span class="pun">) {</span>
+                <span class="var">message</span><span class="pun">.</span><span class="prop">content</span> <span class="op">+=</span> <span class="var">content</span><span class="pun">.</span><span class="jsfn">charAt</span><span class="pun">(</span><span class="var">i</span><span class="op">++</span><span class="pun">);</span>
+                <span class="var">textContent</span><span class="pun">.</span><span class="prop">innerHTML</span> <span class="op">=</span> <span class="var">marked</span><span class="pun">.</span><span class="jsfn">parse</span><span class="pun">(</span><span class="var">message</span><span class="pun">.</span><span class="prop">content</span><span class="pun">);</span>
+                <span class="jsfn">requestAnimationFrame</span><span class="pun">(</span><span class="var">typeWriter</span><span class="pun">);</span>  <span class="jscmt">// Smooth 60fps animation</span>
+            <span class="pun">}</span> <span class="jskey">else</span> <span class="jsfn">resolve</span><span class="pun">();</span>
+        <span class="pun">};</span>
+        <span class="jsfn">typeWriter</span><span class="pun">();</span>
+    <span class="pun">});</span>
+<span class="pun">}</span></pre>
+    </div>
+
+    <!-- State Management -->
+    <div class="subsection-title">Frontend — State Management</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">javascript — main.js</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="jskey">const</span> <span class="var">S</span> <span class="op">=</span> <span class="pun">{</span>
+    <span class="prop">currentModel</span><span class="pun">:</span> <span class="jskey">null</span><span class="pun">,</span>
+    <span class="prop">messages</span><span class="pun">:</span>      <span class="pun">[],</span>
+    <span class="prop">conversationHistory</span><span class="pun">:</span> <span class="pun">[],</span>
+    <span class="prop">conversationId</span><span class="pun">:</span> <span class="jsstr">`conv_${Date.now()}_${Math.random()}`</span><span class="pun">,</span>
+    <span class="prop">isLoading</span><span class="pun">:</span>     <span class="jskey">false</span><span class="pun">,</span>
+    <span class="prop">attachedFile</span><span class="pun">:</span>  <span class="jskey">null</span><span class="pun">,</span>
+<span class="pun">};</span>
+
+<span class="jscmt">// Persisted to localStorage</span>
+<span class="jsfn">saveState</span><span class="pun">() {</span>
+    <span class="var">localStorage</span><span class="pun">.</span><span class="jsfn">setItem</span><span class="pun">(</span><span class="jsstr">'selectedModel'</span><span class="pun">,</span> <span class="jskey">this</span><span class="pun">.</span><span class="var">S</span><span class="pun">.</span><span class="prop">currentModel</span><span class="pun">.</span><span class="prop">id</span><span class="pun">);</span>
+    <span class="var">localStorage</span><span class="pun">.</span><span class="jsfn">setItem</span><span class="pun">(</span><span class="jsstr">'chatMessages'</span><span class="pun">,</span> <span class="var">JSON</span><span class="pun">.</span><span class="jsfn">stringify</span><span class="pun">(</span><span class="jskey">this</span><span class="pun">.</span><span class="var">S</span><span class="pun">.</span><span class="prop">messages</span><span class="pun">));</span>
+<span class="pun">}</span></pre>
+    </div>
+  </section>
+
+  <!-- ── Section 7: Chat Flow ── -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Chat Flow</h2>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Model Selection</strong>
+          <p>User picks one of 15 models from the model grid. Selection saved to <code>localStorage</code> and stored in state <code>S.currentModel</code>.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Input Preparation</strong>
+          <p>User types a message, attaches a file, or records audio. All three inputs merge into a single send action.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Audio Path</strong>
+          <p>Audio blob is POSTed to <code>/api/transcribe</code> (Whisper). Transcription text is injected back into the input field.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>File Path</strong>
+          <p>File + message POSTed as <code>multipart/form-data</code> to <code>/api/upload_and_chat</code>. Backend extracts content inline.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <strong>Text Chat</strong>
+          <p>Message + last 10 turns of history POSTed to <code>/api/chat</code>. Backend is fully stateless — all context is in the request.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <strong>Typewriter Animation</strong>
+          <p>Full response received, then <code>_streamMessage()</code> renders it character-by-character using <code>requestAnimationFrame</code> at 60fps.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <strong>Markdown Parsing</strong>
+          <p>As each character is appended, <code>marked.parse()</code> re-renders the full content as HTML.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">8</div>
+        <div class="step-content">
+          <strong>Persistence</strong>
+          <p>Complete message + history saved to <code>localStorage</code>. Conversation survives page refresh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 8: File Upload ── -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>File Upload Architecture</h2>
+    </div>
+
+    <div class="upload-grid">
+      <div class="upload-card">
+        <div class="uc-type"><span class="uc-icon">🖼</span> Images</div>
+        <div class="uc-exts">JPEG / PNG / GIF / WEBP</div>
+        <div class="uc-limit">Max: 10 MB</div>
+        <div class="uc-desc">Vision placeholder — returns a prompt asking user what to analyze. Vision models not yet implemented.</div>
+      </div>
+      <div class="upload-card">
+        <div class="uc-type"><span class="uc-icon">📄</span> PDFs</div>
+        <div class="uc-exts">application/pdf</div>
+        <div class="uc-limit">Max: 10 MB</div>
+        <div class="uc-desc">PyPDF2 reads first 5 pages, extracts text, truncates to first 2000 characters, prepended to message as context.</div>
+      </div>
+      <div class="upload-card">
+        <div class="uc-type"><span class="uc-icon">📝</span> Text / Markdown</div>
+        <div class="uc-exts">text/plain / text/markdown</div>
+        <div class="uc-limit">Max: 10 MB</div>
+        <div class="uc-desc">Decoded as UTF-8 (errors ignored), first 2000 characters prepended to user message.</div>
+      </div>
+      <div class="upload-card">
+        <div class="uc-type"><span class="uc-icon">🎙</span> Audio</div>
+        <div class="uc-exts">MP3 / WAV / OGG / FLAC / WEBM</div>
+        <div class="uc-limit">Max: 25 MB</div>
+        <div class="uc-desc">Sent to Groq Whisper API (whisper-large-v3-turbo). Transcription returned and shown to user before chat.</div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:20px;">Drag-and-Drop Implementation</div>
+    <p>The upload zone listens to three DOM events: <code>dragover</code> (prevent default + add highlight class), <code>dragleave</code> (remove highlight), and <code>drop</code> (read <code>e.dataTransfer.files[0]</code> and validate type/size). The same validation runs for both click-to-upload and drag-and-drop paths.</p>
+  </section>
+
+  <!-- ── Section 9: Deployment ── -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Deployment</h2>
+    </div>
+
+    <div class="deploy-meta">
+      <div class="deploy-chip">
+        <span class="dc-label">Platform</span>
+        Render.com
+      </div>
+      <div class="deploy-chip">
+        <span class="dc-label">Workers</span>
+        4 Gunicorn (UvicornWorker)
+      </div>
+      <div class="deploy-chip">
+        <span class="dc-label">Live URL</span>
+        <a href="https://mohan-ai-1.onrender.com" target="_blank">mohan-ai-1.onrender.com</a>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">bash — Render start command</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><span class="bash-cmt"># Production (Render)</span>
+<span class="bash-cmd">gunicorn</span> <span class="bash-flag">-w</span> <span class="jsnum">4</span> <span class="bash-flag">-k</span> uvicorn.workers.UvicornWorker app:app
+
+<span class="bash-cmt"># Local development</span>
+<span class="bash-cmd">uvicorn</span> app:app <span class="bash-flag">--host</span> 0.0.0.0 <span class="bash-flag">--port</span> 8000 <span class="bash-flag">--reload</span></pre>
+    </div>
+
+    <p>Render auto-deploys on every push to <code>main</code>. Environment variables (<code>GROQ_API_KEY</code>) are set in the Render dashboard. The 4-worker setup allows handling concurrent AI requests without blocking — each Uvicorn worker is async-capable.</p>
+  </section>
+
+  <!-- ── Section 10: Design System ── -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>Design System</h2>
+    </div>
+
+    <div class="subsection-title">Color Palette</div>
+    <div class="design-colors">
+      <div class="color-swatch"><div class="swatch-box" style="background:#0a7c6e;"></div><span class="swatch-label">Teal Primary</span></div>
+      <div class="color-swatch"><div class="swatch-box" style="background:#f5f0e8;border-color:#ccc;"></div><span class="swatch-label">Cream BG</span></div>
+      <div class="color-swatch"><div class="swatch-box" style="background:#1a1a2e;"></div><span class="swatch-label">Dark Mode</span></div>
+      <div class="color-swatch"><div class="swatch-box" style="background:#ffffff;border-color:#ccc;"></div><span class="swatch-label">White</span></div>
+      <div class="color-swatch"><div class="swatch-box" style="background:#16213e;"></div><span class="swatch-label">Dark Surface</span></div>
+    </div>
+
+    <div class="subsection-title">Typography</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Role</th><th>Font Family</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>UI Text</td><td>Inter</td><td>Primary body, labels, navigation</td></tr>
+          <tr><td>Headings</td><td>Geist / Roboto</td><td>Section titles, card headings</td></tr>
+          <tr><td>Code</td><td>Berkeley Mono</td><td>Code blocks, inline code, model IDs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection-title" style="margin-top:20px;">UI Components</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Component</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Tab Navigation</td><td>Switches between Chat, Settings, History views</td></tr>
+          <tr><td>Model Grid</td><td>15-card responsive grid with model icons, names, descriptions</td></tr>
+          <tr><td>Chat Bubbles</td><td>User (right-aligned, teal) / AI (left-aligned, surface) with timestamps</td></tr>
+          <tr><td>Code Copy/Download</td><td>Copy button on all AI-generated code blocks</td></tr>
+          <tr><td>Error Modal</td><td>Overlay with retry button on request failure</td></tr>
+          <tr><td>Dark Mode</td><td>Full dark theme with CSS variables, togglable</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Section 11: Interview Q&A ── -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>Interview Q&amp;A</h2>
+    </div>
+
+    <div class="qa-list">
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">Why FastAPI over Django or Flask?</div>
+        </div>
+        <div class="qa-answer">
+          <div class="qa-a-badge">A</div>
+          <div class="qa-a-text">
+            FastAPI is <strong>async-first</strong> — critical for AI inference where LLM calls are I/O-bound and we want to handle concurrent requests without blocking. It auto-generates <strong>OpenAPI docs</strong>, has built-in <strong>Pydantic validation</strong> (eliminating manual input parsing), and benchmarks as the <strong>fastest Python framework</strong>. Django would be overkill (ORM, admin, sessions — none needed). Flask lacks native async and Pydantic integration.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">Why Vanilla JS instead of React or Vue?</div>
+        </div>
+        <div class="qa-answer">
+          <div class="qa-a-badge">A</div>
+          <div class="qa-a-text">
+            <strong>No build step</strong> — the entire frontend is a single HTML + JS file, deployable anywhere. <strong>Zero dependencies</strong> means no npm audit warnings, no version conflicts. The UI complexity (chat + file upload + audio) is well within what Vanilla JS handles cleanly. A React app would add ~140KB of framework overhead and require a CI/CD build pipeline. The tradeoff: I implemented state management manually (the <code>S</code> object + <code>saveState()</code>), which is simpler for a single-page app.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">How is conversation history managed?</div>
+        </div>
+        <div class="qa-answer">
+          <div class="qa-a-badge">A</div>
+          <div class="qa-a-text">
+            The backend is <strong>fully stateless</strong>. On every <code>/api/chat</code> POST, the frontend sends the <strong>last 10 messages</strong> as a <code>history</code> array. This is a deliberate design — it avoids server-side session storage, makes horizontal scaling trivial, and keeps the API simple. The 10-message limit prevents context bloat on the Groq API. History is persisted to <code>localStorage</code> on every turn, so it survives page refresh. The <code>conversationId</code> tracks the session for debugging but isn't used for state retrieval.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">How does audio transcription work end-to-end?</div>
+        </div>
+        <div class="qa-answer">
+          <div class="qa-a-badge">A</div>
+          <div class="qa-a-text">
+            User clicks record → browser <code>MediaRecorder</code> API captures audio as a blob → on stop, blob is POSTed as <code>FormData</code> to <code>/api/transcribe</code> → backend wraps it in <code>io.BytesIO</code> and sends to <strong>Groq Whisper API</strong> (<code>whisper-large-v3-turbo</code>) → transcription text is returned → frontend injects it into the chat input → user reviews and sends it as a normal message. The 25MB size limit is enforced both client-side and server-side (HTTPException 400).
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">How does PDF processing work?</div>
+        </div>
+        <div class="qa-answer">
+          <div class="qa-a-badge">A</div>
+          <div class="qa-a-text">
+            The uploaded PDF bytes are wrapped in <code>io.BytesIO</code> (no disk I/O) and passed to <strong>PyPDF2's PdfReader</strong>. We iterate over <code>reader.pages[:5]</code> — first 5 pages only — and call <code>page.extract_text()</code>. The concatenated text is truncated to <strong>2000 characters</strong> and prepended to the user's message as context before sending to the LLM. This keeps the prompt within token limits. Limitation: pages beyond 5 are ignored; non-text PDFs (scanned images) return empty strings.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">What is the timeout and retry strategy?</div>
+        </div>
+        <div class="qa-answer">
+          <div class="qa-a-badge">A</div>
+          <div class="qa-a-text">
+            <code>RequestManager.makeRequest()</code> creates an <strong>AbortController</strong> and sets a <code>setTimeout</code> for <strong>15 seconds</strong>. If the fetch doesn't resolve in time, the controller aborts and an <code>AbortError</code> is caught and re-thrown as a user-friendly message: <em>"Request timed out after 15 seconds."</em> The retry logic attempts <strong>2 retries with a 1-second delay</strong> before showing an error modal. The user can click "Retry" in the modal to attempt again. This prevents UI lockups during Render cold starts or slow Groq responses.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <div class="qa-q-badge">Q</div>
+          <div class="qa-q-text">How would you scale this system?</div>
+        </div>
+        <div class="qa-answer">
+          <div class="qa-a-badge">A</div>
+          <div class="qa-a-text">
+            <strong>1. Redis for sessions</strong> — move history from client to a Redis-backed session store, removing the 10-message client-side limitation.<br/><br/>
+            <strong>2. Streaming responses</strong> — switch from <code>llm.invoke()</code> to <code>llm.stream()</code> + FastAPI <code>StreamingResponse</code> + <code>EventSource</code> on the frontend. Eliminates the perceived wait time.<br/><br/>
+            <strong>3. Horizontal scaling</strong> — already using 4 Gunicorn workers; can add more Render instances behind a load balancer since the backend is stateless.<br/><br/>
+            <strong>4. Rate limiting</strong> — add slowapi middleware per IP to prevent API key exhaustion.<br/><br/>
+            <strong>5. Vision models</strong> — integrate a multimodal model endpoint for actual image analysis (currently a placeholder).
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Section 12: Limitations ── -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>Limitations &amp; Improvements</h2>
+    </div>
+
+    <div class="subsection-title">Current Limitations</div>
+    <div class="limit-list">
+      <div class="limit-item warn">
+        <span class="li-icon">⚠</span>
+        <div>
+          <strong>No streaming responses</strong>
+          <div>Backend waits for the full LLM response before returning. Frontend simulates streaming with typewriter animation, but actual latency is not reduced.</div>
+        </div>
+      </div>
+      <div class="limit-item warn">
+        <span class="li-icon">⚠</span>
+        <div>
+          <strong>PDF limited to 5 pages / 2000 chars</strong>
+          <div>Long documents lose context beyond the first 2000 characters. No chunking or vector retrieval is implemented.</div>
+        </div>
+      </div>
+      <div class="limit-item warn">
+        <span class="li-icon">⚠</span>
+        <div>
+          <strong>No vision model support</strong>
+          <div>Image uploads return a placeholder prompt. Actual image analysis (e.g. via GPT-4V or LLaVA) is not implemented.</div>
+        </div>
+      </div>
+      <div class="limit-item warn">
+        <span class="li-icon">⚠</span>
+        <div>
+          <strong>No server-side session persistence</strong>
+          <div>All history is stored in localStorage. Clearing browser data or switching devices loses the conversation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:20px;">Potential Improvements</div>
+    <div class="limit-list">
+      <div class="limit-item improve">
+        <span class="li-icon">+</span>
+        <div>
+          <strong>Streaming via SSE</strong>
+          <div>Use <code>StreamingResponse</code> + <code>llm.stream()</code> on backend, <code>EventSource</code> on frontend for real token-by-token delivery.</div>
+        </div>
+      </div>
+      <div class="limit-item improve">
+        <span class="li-icon">+</span>
+        <div>
+          <strong>RAG for long documents</strong>
+          <div>Chunk PDFs, embed with a vector model, store in FAISS/Chroma, retrieve relevant chunks per query.</div>
+        </div>
+      </div>
+      <div class="limit-item improve">
+        <span class="li-icon">+</span>
+        <div>
+          <strong>User accounts + cloud history</strong>
+          <div>PostgreSQL + JWT auth to persist conversations across devices, implement conversation management.</div>
+        </div>
+      </div>
+      <div class="limit-item improve">
+        <span class="li-icon">+</span>
+        <div>
+          <strong>Rate limiting + API key rotation</strong>
+          <div>slowapi middleware for per-user rate limits, multiple Groq API keys for load balancing inference.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Back to Top ── -->
+<button id="back-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3.22 9.78a.75.75 0 001.06 0L8 6.06l3.72 3.72a.75.75 0 101.06-1.06l-4.25-4.25a.75.75 0 00-1.06 0L3.22 8.72a.75.75 0 000 1.06z"/></svg>
+</button>
+
+<script>
+// ── Copy Code ─────────────────────────────────────────────
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg> Copied!`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg> Copy`;
+    }, 2000);
+  });
+}
+
+// ── Back to Top visibility ───────────────────────────────
+const backTop = document.getElementById('back-top');
+const main    = document.getElementById('main');
+
+main.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', main.scrollTop > 300);
+});
+
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 300);
+});
+
+backTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  main.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ── Active nav link on scroll ─────────────────────────────
+const sections = document.querySelectorAll('.section');
+const navLinks  = document.querySelectorAll('nav ul li a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const id = entry.target.id;
+      const active = document.querySelector(`nav a[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+
+// Set first link active initially
+if (navLinks.length) navLinks[0].classList.add('active');
+</script>
+</body>
+</html>

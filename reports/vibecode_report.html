@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibecode — Interview Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d1117;
+      --surface:  #161b22;
+      --surface2: #21262d;
+      --border:   #30363d;
+      --text:     #e6edf3;
+      --muted:    #8b949e;
+      --green:    #3fb950;
+      --blue:     #2563eb;
+      --font:     'Inter', sans-serif;
+      --mono:     'Fira Code', monospace;
+      --sidebar-w: 260px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    /* ─── SIDEBAR ────────────────────────────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 24px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .logo-dot {
+      width: 10px; height: 10px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .sidebar-logo span {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .sidebar-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    nav { padding: 12px 0; flex: 1; }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      padding: 10px 20px 4px;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.15s, background 0.15s;
+      border-left: 2px solid transparent;
+      line-height: 1.4;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background: rgba(63, 185, 80, 0.06);
+    }
+
+    nav a.active {
+      color: var(--green);
+      border-left-color: var(--green);
+      background: rgba(63, 185, 80, 0.08);
+    }
+
+    nav a .nav-num {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+      min-width: 20px;
+    }
+
+    /* ─── MAIN CONTENT ───────────────────────────────────────── */
+    main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 48px 56px;
+      max-width: 1000px;
+    }
+
+    /* ─── PAGE HEADER ────────────────────────────────────────── */
+    .page-header {
+      margin-bottom: 56px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .page-header h1 .accent { color: var(--green); }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid;
+    }
+
+    .badge-green { background: rgba(63,185,80,.12); border-color: rgba(63,185,80,.4); color: var(--green); }
+    .badge-blue  { background: rgba(37,99,235,.12); border-color: rgba(37,99,235,.4); color: #60a5fa; }
+    .badge-gray  { background: rgba(139,148,158,.1); border-color: var(--border); color: var(--muted); }
+
+    /* ─── SECTION ────────────────────────────────────────────── */
+    section {
+      margin-bottom: 64px;
+      scroll-margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 24px 0 12px;
+    }
+
+    p { color: var(--muted); margin-bottom: 14px; }
+    p strong, p b { color: var(--text); }
+
+    ul { list-style: none; margin-bottom: 14px; }
+    ul li {
+      color: var(--muted);
+      padding: 3px 0 3px 18px;
+      position: relative;
+    }
+    ul li::before {
+      content: '›';
+      position: absolute; left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+    ul li strong { color: var(--text); }
+
+    /* ─── TABLES ─────────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead tr {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 11px 14px;
+      text-align: left;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(48,54,61,.6);
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    tr:hover td { background: rgba(33,38,45,.6); }
+
+    td:first-child { color: var(--text); font-weight: 500; }
+
+    td code, th code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--surface2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #79c0ff;
+    }
+
+    /* ─── METHOD BADGES ──────────────────────────────────────── */
+    .method {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      min-width: 50px;
+      text-align: center;
+    }
+    .method-get  { background: rgba(63,185,80,.15); color: #3fb950; }
+    .method-post { background: rgba(37,99,235,.15); color: #60a5fa; }
+    .method-ws   { background: rgba(251,146,60,.15); color: #fb923c; }
+    .method-proxy { background: rgba(168,85,247,.15); color: #c084fc; }
+
+    /* ─── CODE BLOCKS ────────────────────────────────────────── */
+    .code-block {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-lang {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover { color: var(--text); border-color: var(--muted); }
+    .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+    pre {
+      overflow-x: auto;
+      padding: 18px 20px;
+      margin: 0;
+    }
+
+    pre code {
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      color: var(--text);
+    }
+
+    /* ─── SYNTAX COLORS ──────────────────────────────────────── */
+    .kw  { color: #ff7b72; }   /* keyword */
+    .fn  { color: #d2a8ff; }   /* function/decorator */
+    .st  { color: #a5d6ff; }   /* string */
+    .cm  { color: #8b949e; font-style: italic; }  /* comment */
+    .nm  { color: #79c0ff; }   /* name/variable */
+    .nb  { color: #ffa657; }   /* number/bool */
+    .op  { color: #ff7b72; }   /* operator */
+    .hl  { background: rgba(63,185,80,.08); display: block; margin: 0 -20px; padding: 0 20px; }
+
+    /* ─── DAG DIAGRAM ────────────────────────────────────────── */
+    .dag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin: 16px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .dag-node {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .dag-start  { background: rgba(63,185,80,.15); color: var(--green); border: 1px solid rgba(63,185,80,.3); }
+    .dag-end    { background: rgba(139,148,158,.12); color: var(--muted); border: 1px solid var(--border); }
+    .dag-intent { background: rgba(37,99,235,.15); color: #60a5fa; border: 1px solid rgba(37,99,235,.3); }
+    .dag-agent  { background: rgba(168,85,247,.12); color: #c084fc; border: 1px solid rgba(168,85,247,.3); }
+    .dag-chat   { background: rgba(251,146,60,.12); color: #fb923c; border: 1px solid rgba(251,146,60,.3); }
+
+    .dag-arrow { color: var(--muted); margin: 0 4px; }
+    .dag-label { color: var(--green); font-size: 11px; font-style: italic; }
+
+    /* ─── Q&A ────────────────────────────────────────────────── */
+    .qa-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .qa-item:hover { border-color: rgba(63,185,80,.4); }
+
+    .qa-q {
+      padding: 16px 20px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface2);
+      user-select: none;
+    }
+
+    .qa-q-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+      background: rgba(63,185,80,.12);
+      border: 1px solid rgba(63,185,80,.25);
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .qa-q-text { flex: 1; }
+
+    .qa-chevron {
+      color: var(--muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .qa-item.open .qa-chevron { transform: rotate(90deg); }
+
+    .qa-a {
+      display: none;
+      padding: 16px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+      border-top: 1px solid var(--border);
+    }
+
+    .qa-item.open .qa-a { display: block; }
+
+    .qa-a strong { color: var(--text); }
+
+    .qa-a code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--surface2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #79c0ff;
+    }
+
+    /* ─── CALLOUT ────────────────────────────────────────────── */
+    .callout {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+
+    .callout-green {
+      background: rgba(63,185,80,.07);
+      border: 1px solid rgba(63,185,80,.25);
+      color: var(--muted);
+    }
+
+    .callout-blue {
+      background: rgba(37,99,235,.07);
+      border: 1px solid rgba(37,99,235,.25);
+      color: var(--muted);
+    }
+
+    .callout-icon { font-size: 16px; flex-shrink: 0; }
+
+    /* ─── OVERVIEW CARDS ─────────────────────────────────────── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .overview-card:hover { border-color: rgba(63,185,80,.4); transform: translateY(-1px); }
+
+    .overview-card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .overview-card-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .overview-card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── SSE EVENT TABLE ────────────────────────────────────── */
+    .event-chip {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(168,85,247,.12);
+      color: #c084fc;
+      border: 1px solid rgba(168,85,247,.25);
+    }
+
+    /* ─── SCROLLSPY ──────────────────────────────────────────── */
+    .section-anchor { position: relative; top: -32px; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer span { color: var(--green); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 800px) {
+      :root { --sidebar-w: 0px; }
+      #sidebar { display: none; }
+      main { margin-left: 0; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-dot"></div>
+      <span>Vibecode</span>
+    </div>
+    <div class="sidebar-sub">Interview Reference</div>
+  </div>
+
+  <nav id="nav-links">
+    <div class="nav-section-label">Project</div>
+    <a href="#overview"><span class="nav-num">01</span> Overview</a>
+    <a href="#stack"><span class="nav-num">02</span> Tech Stack</a>
+    <a href="#structure"><span class="nav-num">03</span> Project Structure</a>
+    <a href="#endpoints"><span class="nav-num">04</span> API Endpoints</a>
+
+    <div class="nav-section-label">Core Features</div>
+    <a href="#langgraph"><span class="nav-num">05</span> LangGraph Pipeline</a>
+    <a href="#websocket"><span class="nav-num">06</span> WebSocket Execution</a>
+    <a href="#groq"><span class="nav-num">07</span> Groq LLM Integration</a>
+    <a href="#frontend"><span class="nav-num">08</span> Frontend State</a>
+    <a href="#proxy"><span class="nav-num">09</span> Proxy Architecture</a>
+
+    <div class="nav-section-label">Infrastructure</div>
+    <a href="#docker"><span class="nav-num">10</span> Docker Setup</a>
+    <a href="#sse"><span class="nav-num">11</span> SSE Agent Events</a>
+    <a href="#safety"><span class="nav-num">12</span> Safety Features</a>
+    <a href="#github"><span class="nav-num">13</span> GitHub Integration</a>
+
+    <div class="nav-section-label">Interview</div>
+    <a href="#qa"><span class="nav-num">14</span> Q&amp;A</a>
+    <a href="#deploy"><span class="nav-num">15</span> Deployment</a>
+  </nav>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN
+════════════════════════════════════════════════════════════ -->
+<main>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1><span class="accent">Vibecode</span> — Interview Reference</h1>
+    <p>Complete technical deep-dive: architecture, code, endpoints, and likely interview questions.</p>
+    <div class="badge-row">
+      <span class="badge badge-green">AI-Powered IDE</span>
+      <span class="badge badge-blue">FastAPI + LangGraph</span>
+      <span class="badge badge-gray">Groq LLM</span>
+      <span class="badge badge-gray">Vanilla JS</span>
+      <span class="badge badge-gray">Docker / Render</span>
+    </div>
+  </div>
+
+  <!-- ─── 1. OVERVIEW ──────────────────────────────────────── -->
+  <section id="overview">
+    <div id="overview-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Project Overview</h2>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="overview-card-label">Project</div>
+        <div class="overview-card-value">Vibecode</div>
+        <div class="overview-card-sub">AI-Powered Code Editor</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-label">Backend</div>
+        <div class="overview-card-value">FastAPI</div>
+        <div class="overview-card-sub">977-line server</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-label">Agent</div>
+        <div class="overview-card-value">LangGraph</div>
+        <div class="overview-card-sub">702-line pipeline</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-label">Frontend</div>
+        <div class="overview-card-value">Vanilla JS</div>
+        <div class="overview-card-sub">~2800 lines</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-label">LLM Provider</div>
+        <div class="overview-card-value">Groq API</div>
+        <div class="overview-card-sub">Multiple models</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-label">Deployed</div>
+        <div class="overview-card-value">Render.com</div>
+        <div class="overview-card-sub">via Docker</div>
+      </div>
+    </div>
+
+    <p><strong>What it does:</strong> Vibecode is a browser-based IDE where you describe what you want to build in plain English. A LangGraph agent pipeline interprets the request, plans the architecture, generates complete code, and auto-executes it via a WebSocket terminal — all in real time. It includes a full file tree, syntax-highlighted editor, live preview pane, and streaming Python execution.</p>
+
+    <div class="callout callout-green">
+      <span class="callout-icon">&#9670;</span>
+      <span><strong>Core loop:</strong> User types a prompt → LangGraph agent classifies intent → plans project → generates code → writes files to disk → runs the project → streams output back to browser.</span>
+    </div>
+
+    <ul>
+      <li><strong>File tree</strong> — full project explorer, create/rename/delete</li>
+      <li><strong>Editor</strong> — textarea + Jedi-powered autocomplete</li>
+      <li><strong>Preview pane</strong> — static iframe or proxy to running backend</li>
+      <li><strong>Live terminal</strong> — real-time WebSocket streaming stdout/stderr</li>
+      <li><strong>GitHub integration</strong> — one-click publish to new repo</li>
+    </ul>
+  </section>
+
+  <!-- ─── 2. TECH STACK ────────────────────────────────────── -->
+  <section id="stack">
+    <div id="stack-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Tech Stack</h2>
+    </div>
+
+    <h3>Backend</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Library</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>FastAPI</code></td><td>REST API server + WebSocket host</td></tr>
+          <tr><td><code>LangGraph + LangChain</code></td><td>Agent pipeline DAG orchestration</td></tr>
+          <tr><td><code>Groq API</code></td><td>LLM inference — multiple model tiers</td></tr>
+          <tr><td><code>Jedi</code></td><td>Python code completion (like an LSP)</td></tr>
+          <tr><td><code>Pydantic</code></td><td>Request / response model validation</td></tr>
+          <tr><td><code>aiofiles</code></td><td>Async file I/O for project files</td></tr>
+          <tr><td><code>WebSockets</code></td><td>Streaming code execution &amp; terminal</td></tr>
+          <tr><td><code>httpx</code></td><td>HTTP client for proxy route forwarding</td></tr>
+          <tr><td><code>Docker</code></td><td>Container packaging for Render deploy</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Frontend</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Library / Tech</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Vanilla JavaScript</code></td><td>~2800 lines, no framework or build step</td></tr>
+          <tr><td><code>Marked.js</code></td><td>Markdown rendering in chat messages</td></tr>
+          <tr><td><code>Highlight.js</code></td><td>Syntax highlighting in chat code blocks</td></tr>
+          <tr><td><code>Lucide Icons</code></td><td>SVG icon library (bundled)</td></tr>
+          <tr><td><code>HTML5 + CSS3</code></td><td>SPA shell with CSS custom properties</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── 3. STRUCTURE ─────────────────────────────────────── -->
+  <section id="structure">
+    <div id="structure-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Project Structure</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">directory tree</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>vibecode/
+├── backend/
+│   ├── main.py              <span class="cm"># FastAPI server (977 lines)</span>
+│   ├── agent_service.py     <span class="cm"># LangGraph pipeline (702 lines)</span>
+│   ├── groq_service.py      <span class="cm"># Groq LLM wrapper (492 lines)</span>
+│   ├── schemas.py           <span class="cm"># Pydantic models</span>
+│   └── requirements.txt
+├── vibecode/
+│   ├── index.html           <span class="cm"># SPA shell (375 lines)</span>
+│   ├── script.js            <span class="cm"># Frontend logic (~2800 lines)</span>
+│   ├── style.css            <span class="cm"># Dark theme styling</span>
+│   └── lucide.js            <span class="cm"># Icon library</span>
+├── Dockerfile
+├── docker-compose.yml
+└── render.yaml</code></pre>
+    </div>
+  </section>
+
+  <!-- ─── 4. ENDPOINTS ─────────────────────────────────────── -->
+  <section id="endpoints">
+    <div id="endpoints-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>All API Endpoints</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/chat</code></td>
+            <td>Direct chat (no agent pipeline)</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/agent-chat</code></td>
+            <td>Full agent pipeline — returns SSE stream</td>
+          </tr>
+          <tr>
+            <td><span class="method method-get">GET</span></td>
+            <td><code>/api/models</code></td>
+            <td>List available LLM models</td>
+          </tr>
+          <tr>
+            <td><span class="method method-get">GET</span></td>
+            <td><code>/api/fs/tree</code></td>
+            <td>Load project file tree</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/fs/save</code></td>
+            <td>Save file to disk</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/fs/delete</code></td>
+            <td>Delete file or folder</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/fs/rename</code></td>
+            <td>Rename file</td>
+          </tr>
+          <tr>
+            <td><span class="method method-get">GET</span></td>
+            <td><code>/api/projects</code></td>
+            <td>List all projects</td>
+          </tr>
+          <tr>
+            <td><span class="method method-get">GET</span></td>
+            <td><code>/api/projects/{project}/history</code></td>
+            <td>Load chat history for project</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/projects/{project}/history</code></td>
+            <td>Save chat history for project</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/run</code></td>
+            <td>Execute Python file (one-shot)</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/exec</code></td>
+            <td>Run arbitrary shell command</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/pip</code></td>
+            <td>Install pip package</td>
+          </tr>
+          <tr>
+            <td><span class="method method-get">GET</span></td>
+            <td><code>/api/complete</code></td>
+            <td>Jedi code completion suggestions</td>
+          </tr>
+          <tr>
+            <td><span class="method method-ws">WS</span></td>
+            <td><code>/ws/run</code></td>
+            <td>Streaming Python execution (bidirectional)</td>
+          </tr>
+          <tr>
+            <td><span class="method method-ws">WS</span></td>
+            <td><code>/ws/terminal</code></td>
+            <td>Interactive shell session</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/kill-port</code></td>
+            <td>Kill server listening on a port</td>
+          </tr>
+          <tr>
+            <td><span class="method method-get">GET</span></td>
+            <td><code>/api/check-port</code></td>
+            <td>Check if a port is currently listening</td>
+          </tr>
+          <tr>
+            <td><span class="method method-post">POST</span></td>
+            <td><code>/api/github/publish</code></td>
+            <td>Publish project to new GitHub repo</td>
+          </tr>
+          <tr>
+            <td><span class="method method-proxy">PROXY</span></td>
+            <td><code>/proxy/{port}/{path}</code></td>
+            <td>Reverse proxy to sub-project port</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── 5. LANGGRAPH ─────────────────────────────────────── -->
+  <section id="langgraph">
+    <div id="langgraph-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>LangGraph Agent Pipeline</h2>
+    </div>
+
+    <p>The core feature of Vibecode. A multi-node directed acyclic graph where each node receives full pipeline state and returns partial updates.</p>
+
+    <!-- DAG Diagram -->
+    <div class="dag">
+      <div style="margin-bottom:6px"><span class="dag-node dag-start">START</span></div>
+      <div style="padding-left:20px; color: var(--muted);">↓</div>
+      <div><span class="dag-node dag-intent">node_intent</span> <span style="color:var(--muted); font-size:12px; margin-left:8px">→ classify: chat / coding / execution_only / stop_server</span></div>
+      <div style="padding-left:20px; color: var(--muted);">↓</div>
+      <div style="display:flex; flex-direction:column; gap:4px; padding-left:20px; border-left: 1px solid var(--border); margin-left: 8px; margin-bottom:8px; padding-top:4px; padding-bottom:4px;">
+        <div><span class="dag-label">"chat"</span> <span class="dag-arrow">→</span> <span class="dag-node dag-chat">node_chat</span> <span class="dag-arrow">→</span> <span class="dag-node dag-end">END</span></div>
+        <div><span class="dag-label">"stop_server"</span> <span class="dag-arrow">→</span> <span class="dag-node dag-chat">node_stop</span> <span class="dag-arrow">→</span> <span class="dag-node dag-end">END</span></div>
+        <div><span class="dag-label">"coding" / "execution_only"</span> <span class="dag-arrow">→</span> <span class="dag-node dag-agent">node_planner</span></div>
+      </div>
+      <div style="padding-left:20px; color: var(--muted);">↓</div>
+      <div><span class="dag-node dag-agent">node_coder</span></div>
+      <div style="padding-left:20px; color: var(--muted);">↓</div>
+      <div><span class="dag-node dag-agent">node_terminal</span> <span class="dag-arrow">→</span> <span class="dag-node dag-end">END</span></div>
+    </div>
+
+    <h3>node_intent — Intent Classification</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — agent_service.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="cm"># Fast keyword detection (no LLM for obvious cases)</span>
+<span class="nm">_STOP_WORDS</span> <span class="op">=</span> {<span class="st">"stop"</span>, <span class="st">"kill"</span>, <span class="st">"terminate"</span>, <span class="st">"shutdown"</span>}
+<span class="nm">_RUN_WORDS</span>  <span class="op">=</span> {<span class="st">"run"</span>, <span class="st">"start"</span>, <span class="st">"launch"</span>, <span class="st">"execute"</span>}
+
+<span class="kw">def</span> <span class="fn">_keyword_intent</span>(msg: <span class="nb">str</span>) <span class="op">-&gt;</span> Optional[<span class="nb">str</span>]:
+    words <span class="op">=</span> <span class="fn">set</span>(re.<span class="fn">sub</span>(<span class="st">r"[^\w\s]"</span>, <span class="st">" "</span>, msg.<span class="fn">lower</span>()).<span class="fn">split</span>())
+    <span class="kw">if</span> words <span class="op">&amp;</span> <span class="nm">_STOP_WORDS</span>: <span class="kw">return</span> <span class="st">"stop_server"</span>
+    <span class="kw">if</span> words <span class="op">&amp;</span> <span class="nm">_RUN_WORDS</span>:  <span class="kw">return</span> <span class="st">"execution_only"</span>
+    <span class="kw">return</span> <span class="nb">None</span>  <span class="cm"># Fallback to LLM classification</span></code></pre>
+    </div>
+
+    <h3>node_planner — Architecture Planning</h3>
+    <ul>
+      <li>Decides project type: <strong>fastapi / web / python_script</strong></li>
+      <li>Lists all files to create with their purposes</li>
+      <li>Returns roadmap steps + <code>run_command</code></li>
+      <li>Uses <strong>fast model</strong> — <code>llama-3.1-8b-instant</code></li>
+    </ul>
+
+    <h3>node_coder — Code Generation</h3>
+    <ul>
+      <li>Generates complete, working code for all planned files</li>
+      <li>Returns JSON with <code>actions[]</code>: <code>add_file</code>, <code>replace_file</code>, <code>patch_file</code>, <code>delete_file</code></li>
+      <li>Uses <strong>strong model</strong> — <code>llama-3.3-70b-versatile</code></li>
+      <li>Max tokens: <strong>16384</strong></li>
+    </ul>
+
+    <h3>node_terminal — Command Generation</h3>
+    <ul>
+      <li>Generates shell commands to run the project</li>
+      <li>Strips <code>--reload</code> from uvicorn (prevents infinite restart loop)</li>
+      <li>Marks server commands with <code>is_server=true</code></li>
+      <li>Sets <code>auto_run=true</code> for non-interactive commands</li>
+    </ul>
+
+    <h3>node_stop — Process Killing (Windows-aware)</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — agent_service.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="cm"># Windows: Kill entire process tree (prevents reloader respawning)</span>
+r <span class="op">=</span> subprocess.<span class="fn">run</span>(
+    [<span class="st">"powershell.exe"</span>, <span class="st">"-NoProfile"</span>, <span class="st">"-Command"</span>,
+     <span class="fn">f</span><span class="st">"(Get-CimInstance Win32_Process -Filter 'ProcessId={wpid}').ParentProcessId"</span>],
+    capture_output<span class="op">=</span><span class="nb">True</span>, text<span class="op">=</span><span class="nb">True</span>, timeout<span class="op">=</span><span class="nb">5</span>
+)
+subprocess.<span class="fn">run</span>([<span class="st">"taskkill"</span>, <span class="st">"/F"</span>, <span class="st">"/T"</span>, <span class="st">"/PID"</span>, ppid])
+
+<span class="cm"># Linux:</span>
+subprocess.<span class="fn">run</span>([<span class="st">"pkill"</span>, <span class="st">"-P"</span>, <span class="fn">str</span>(pid)])</code></pre>
+    </div>
+
+    <div class="callout callout-blue">
+      <span class="callout-icon">&#9432;</span>
+      <span><strong>LangGraph MemorySaver</strong> persists agent state per project thread, so the agent remembers the conversation and current project context across calls.</span>
+    </div>
+  </section>
+
+  <!-- ─── 6. WEBSOCKET ─────────────────────────────────────── -->
+  <section id="websocket">
+    <div id="websocket-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>WebSocket Streaming Execution</h2>
+    </div>
+
+    <h3>/ws/run — Python Streaming</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — main.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="fn">@app.websocket</span>(<span class="st">"/ws/run"</span>)
+<span class="kw">async def</span> <span class="fn">ws_run</span>(websocket: WebSocket):
+    <span class="kw">await</span> websocket.<span class="fn">accept</span>()
+    data <span class="op">=</span> <span class="kw">await</span> websocket.<span class="fn">receive_json</span>()
+
+    proc <span class="op">=</span> subprocess.<span class="fn">Popen</span>(
+        [sys.executable, <span class="st">"-u"</span>, path],
+        stdin<span class="op">=</span>PIPE, stdout<span class="op">=</span>PIPE, stderr<span class="op">=</span>PIPE,
+        text<span class="op">=</span><span class="nb">False</span>, bufsize<span class="op">=</span><span class="nb">0</span>  <span class="cm"># Unbuffered byte-level I/O</span>
+    )
+
+    <span class="cm"># Two daemon threads: one for stdout, one for stderr</span>
+    <span class="kw">def</span> <span class="fn">read_stream</span>(stream, stream_type):
+        <span class="kw">while</span> <span class="nb">True</span>:
+            byte <span class="op">=</span> stream.<span class="fn">read</span>(<span class="nb">1</span>)  <span class="cm"># 1 byte at a time for responsiveness</span>
+            <span class="kw">if not</span> byte: <span class="kw">break</span>
+            asyncio.<span class="fn">run_coroutine_threadsafe</span>(
+                websocket.<span class="fn">send_json</span>({<span class="st">"type"</span>: stream_type, <span class="st">"data"</span>: byte.<span class="fn">decode</span>()}),
+                loop
+            )
+
+    threading.<span class="fn">Thread</span>(target<span class="op">=</span>read_stream, args<span class="op">=</span>(proc.stdout, <span class="st">"stdout"</span>), daemon<span class="op">=</span><span class="nb">True</span>).<span class="fn">start</span>()
+    threading.<span class="fn">Thread</span>(target<span class="op">=</span>read_stream, args<span class="op">=</span>(proc.stderr, <span class="st">"stderr"</span>), daemon<span class="op">=</span><span class="nb">True</span>).<span class="fn">start</span>()
+
+    <span class="cm"># Client can send: {"type": "stdin", "data": "..."} or {"type": "kill"}</span>
+    <span class="kw">while</span> proc.<span class="fn">poll</span>() <span class="kw">is</span> <span class="nb">None</span>:
+        msg <span class="op">=</span> <span class="kw">await</span> websocket.<span class="fn">receive_json</span>()
+        <span class="kw">if</span> msg[<span class="st">"type"</span>] <span class="op">==</span> <span class="st">"stdin"</span>:
+            proc.stdin.<span class="fn">write</span>(msg[<span class="st">"data"</span>].<span class="fn">encode</span>())
+        <span class="kw">elif</span> msg[<span class="st">"type"</span>] <span class="op">==</span> <span class="st">"kill"</span>:
+            proc.<span class="fn">terminate</span>()</code></pre>
+    </div>
+
+    <h3>/ws/terminal — Interactive Shell</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — main.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="fn">@app.websocket</span>(<span class="st">"/ws/terminal"</span>)
+<span class="kw">async def</span> <span class="fn">ws_terminal</span>(websocket: WebSocket):
+    shell <span class="op">=</span> [<span class="st">"/bin/bash"</span>, <span class="st">"--norc"</span>] <span class="kw">if</span> sys.platform <span class="op">!=</span> <span class="st">"win32"</span> <span class="kw">else</span> [<span class="st">"cmd.exe"</span>]
+    proc <span class="op">=</span> subprocess.<span class="fn">Popen</span>(shell, stdin<span class="op">=</span>PIPE, stdout<span class="op">=</span>PIPE, stderr<span class="op">=</span>PIPE,
+                             text<span class="op">=</span><span class="nb">False</span>, bufsize<span class="op">=</span><span class="nb">0</span>, cwd<span class="op">=</span>PROJECTS_DIR)
+    <span class="cm"># Same async architecture as /ws/run</span>
+    <span class="cm"># Supports Ctrl+C: {"type": "ctrl_c"} → writes \x03 to stdin</span></code></pre>
+    </div>
+
+    <div class="callout callout-green">
+      <span class="callout-icon">&#9670;</span>
+      <span><strong>Key insight:</strong> <code>bufsize=0</code> + <code>text=False</code> means raw byte-level, unbuffered I/O. Reading 1 byte at a time ensures output appears immediately without waiting for newlines or buffer flushes. The sync threads bridge into async WebSocket via <code>asyncio.run_coroutine_threadsafe</code>.</span>
+    </div>
+  </section>
+
+  <!-- ─── 7. GROQ ───────────────────────────────────────────── -->
+  <section id="groq">
+    <div id="groq-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Groq LLM Integration</h2>
+    </div>
+
+    <h3>Available Models</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — groq_service.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>MODELS <span class="op">=</span> {
+    <span class="st">"llama-3.3-70b-versatile"</span>:                         <span class="nb">32768</span>,  <span class="cm"># Default code gen</span>
+    <span class="st">"qwen/qwen3-32b"</span>:                                  <span class="nb">32768</span>,
+    <span class="st">"moonshotai/kimi-k2-instruct"</span>:                     <span class="nb">16384</span>,
+    <span class="st">"meta-llama/llama-4-maverick-17b-128e-instruct"</span>:   <span class="nb">8192</span>,
+    <span class="st">"llama-3.1-8b-instant"</span>:                            <span class="nb">8192</span>,   <span class="cm"># Planning (fast)</span>
+    <span class="st">"openai/gpt-oss-120b"</span>:                             <span class="nb">8192</span>,
+    <span class="st">"groq/compound"</span>:                                   <span class="nb">8192</span>,
+}</code></pre>
+    </div>
+
+    <h3>API Call Pattern (JSON mode enforced)</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — groq_service.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>completion <span class="op">=</span> groq_client.chat.completions.<span class="fn">create</span>(
+    model<span class="op">=</span>model_id,
+    messages<span class="op">=</span>[
+        {<span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: system_prompt},
+        {<span class="st">"role"</span>: <span class="st">"user"</span>,   <span class="st">"content"</span>: user_message}
+    ],
+    temperature<span class="op">=</span><span class="nb">0.15</span>,           <span class="cm"># Deterministic code output</span>
+    max_tokens<span class="op">=</span>max_tokens,
+    response_format<span class="op">=</span>{<span class="st">"type"</span>: <span class="st">"json_object"</span>}  <span class="cm"># Enforce JSON</span>
+)</code></pre>
+    </div>
+
+    <h3>JSON Repair for Truncated Responses</h3>
+    <p>When <code>finish_reason == "length"</code> (context limit hit), responses may be partially cut off mid-JSON. The repair logic attempts to salvage partial content:</p>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — groq_service.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">def</span> <span class="fn">_parse_or_repair</span>(raw: <span class="nb">str</span>, finish: <span class="nb">str</span>) <span class="op">-&gt;</span> dict:
+    <span class="kw">if</span> finish <span class="op">==</span> <span class="st">"length"</span>:  <span class="cm"># Context limit hit</span>
+        <span class="cm"># Scan for closing braces, try to salvage partial actions</span>
+        <span class="kw">for</span> m <span class="kw">in</span> re.<span class="fn">finditer</span>(<span class="st">r'\}'</span>, raw):
+            candidate <span class="op">=</span> raw[:m.<span class="fn">end</span>()].<span class="fn">rstrip</span>(<span class="st">','</span>) <span class="op">+</span> <span class="st">'\n  ]\n}'</span>
+            <span class="kw">try</span>:
+                parsed <span class="op">=</span> json.<span class="fn">loads</span>(candidate)
+                <span class="kw">if</span> <span class="fn">len</span>(parsed.<span class="fn">get</span>(<span class="st">"actions"</span>, [])) <span class="op">&gt;</span> best_count:
+                    best <span class="op">=</span> parsed
+            <span class="kw">except</span> json.JSONDecodeError:
+                <span class="kw">continue</span>
+    <span class="kw">return</span> best <span class="kw">or</span> {<span class="st">"actions"</span>: []}</code></pre>
+    </div>
+  </section>
+
+  <!-- ─── 8. FRONTEND ──────────────────────────────────────── -->
+  <section id="frontend">
+    <div id="frontend-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Frontend State Management</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">JavaScript — script.js</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">const</span> <span class="nm">Store</span> <span class="op">=</span> {
+    files:           {},       <span class="cm">// {path: content} — all project files</span>
+    openFiles:       [],       <span class="cm">// Currently open tabs</span>
+    activeFile:      <span class="st">''</span>,      <span class="cm">// File currently shown in editor</span>
+    activeProject:   <span class="st">''</span>,      <span class="cm">// Selected project</span>
+    activeModel:     <span class="st">''</span>,      <span class="cm">// Selected LLM model</span>
+    chatHistory:     [],       <span class="cm">// Conversation messages</span>
+    expandedFolders: {},       <span class="cm">// File tree expand state</span>
+    previewMode:     <span class="st">'static'</span>, <span class="cm">// 'static' | 'proxy'</span>
+    previewPort:     <span class="nb">8000</span>,    <span class="cm">// Port for proxy preview</span>
+};
+<span class="cm">// Persisted to localStorage</span></code></pre>
+    </div>
+
+    <h3>File Tree Building</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">JavaScript — script.js</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="fn">buildTree</span>(files) {
+    <span class="kw">const</span> root <span class="op">=</span> { type: <span class="st">'folder'</span>, children: {} };
+    Object.<span class="fn">keys</span>(files).<span class="fn">sort</span>().<span class="fn">forEach</span>(path <span class="op">=&gt;</span> {
+        <span class="kw">const</span> parts <span class="op">=</span> path.<span class="fn">split</span>(<span class="st">'/'</span>);
+        <span class="kw">let</span> cur <span class="op">=</span> root;
+        parts.<span class="fn">forEach</span>((part, i) <span class="op">=&gt;</span> {
+            <span class="kw">if</span> (i <span class="op">===</span> parts.length <span class="op">-</span> <span class="nb">1</span>) {
+                cur.children[part] <span class="op">=</span> { type: <span class="st">'file'</span>, path };
+            } <span class="kw">else</span> {
+                cur.children[part] <span class="op">=</span> cur.children[part]
+                    <span class="op">||</span> { type: <span class="st">'folder'</span>, children: {} };
+                cur <span class="op">=</span> cur.children[part];
+            }
+        });
+    });
+    <span class="kw">return</span> root;
+}</code></pre>
+    </div>
+
+    <h3>Editor Architecture</h3>
+    <ul>
+      <li><strong>Textarea</strong> + separate <strong>line-numbers div</strong> — scroll events sync them</li>
+      <li>Character input triggers <strong>Jedi completion</strong> requests to <code>/api/complete</code></li>
+      <li>Tab key inserts spaces (configurable indent)</li>
+      <li>Cursor position tracked for <strong>line:col display</strong></li>
+    </ul>
+  </section>
+
+  <!-- ─── 9. PROXY ─────────────────────────────────────────── -->
+  <section id="proxy">
+    <div id="proxy-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Proxy Architecture</h2>
+    </div>
+
+    <p>Enables previewing a running sub-project backend through the IDE's single Render port. Critical for free-tier deployment where only one port is exposed.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — main.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="fn">@app.api_route</span>(<span class="st">"/proxy/{port}/{path:path}"</span>, methods<span class="op">=</span>[<span class="st">"GET"</span>,<span class="st">"POST"</span>,<span class="st">"PUT"</span>,<span class="st">"DELETE"</span>])
+<span class="kw">async def</span> <span class="fn">proxy</span>(port: <span class="nb">int</span>, path: <span class="nb">str</span>, request: Request):
+    url <span class="op">=</span> <span class="fn">f</span><span class="st">"http://localhost:{port}/{path}"</span>
+    response <span class="op">=</span> httpx.<span class="fn">get</span>(url, ...)
+
+    <span class="kw">if</span> <span class="st">"text/html"</span> <span class="kw">in</span> response.headers.<span class="fn">get</span>(<span class="st">"content-type"</span>, <span class="st">""</span>):
+        <span class="cm"># Inject &lt;base&gt; tag so relative URLs resolve through proxy</span>
+        html <span class="op">=</span> response.text.<span class="fn">replace</span>(
+            <span class="st">"&lt;head&gt;"</span>, <span class="fn">f</span><span class="st">'&lt;head&gt;&lt;base href="/proxy/{port}/"&gt;'</span>, <span class="nb">1</span>
+        )
+        <span class="kw">return</span> <span class="fn">HTMLResponse</span>(html)
+    <span class="kw">return</span> <span class="fn">Response</span>(content<span class="op">=</span>response.content)</code></pre>
+    </div>
+
+    <div class="callout callout-green">
+      <span class="callout-icon">&#9670;</span>
+      <span>The <code>&lt;base href&gt;</code> injection is the key trick — it makes all relative URLs (CSS, JS imports, fetch() calls) automatically route through <code>/proxy/{port}/</code> without any changes to the sub-project's code.</span>
+    </div>
+  </section>
+
+  <!-- ─── 10. DOCKER ───────────────────────────────────────── -->
+  <section id="docker">
+    <div id="docker-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>Docker Setup</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Dockerfile</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">FROM</span> <span class="nm">python:3.10-slim</span>
+<span class="kw">ENV</span> PYTHONDONTWRITEBYTECODE<span class="op">=</span><span class="nb">1</span> PYTHONUNBUFFERED<span class="op">=</span><span class="nb">1</span> PORT<span class="op">=</span><span class="nb">8001</span>
+<span class="kw">RUN</span> apt-get update <span class="op">&amp;&amp;</span> apt-get install -y git bash curl procps
+<span class="kw">COPY</span> backend/requirements.txt /app/backend/
+<span class="kw">RUN</span> pip install -r backend/requirements.txt
+<span class="kw">COPY</span> backend/ /app/backend/
+<span class="kw">COPY</span> vibecode/ /app/vibecode/
+<span class="kw">RUN</span> mkdir -p /app/vibecode_projects /app/.vc_history
+<span class="kw">EXPOSE</span> <span class="nb">8001</span>
+<span class="kw">WORKDIR</span> /app/backend
+<span class="kw">CMD</span> [<span class="st">"python"</span>, <span class="st">"main.py"</span>]</code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">docker-compose.yml</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>vibecode:
+  ports: [<span class="st">"8000:8001"</span>]
+  environment:
+    - GROQ_API_KEY<span class="op">=</span><span class="nm">${GROQ_API_KEY}</span>
+    - GITHUB_USER<span class="op">=</span><span class="nm">${GITHUB_USER}</span>
+    - GITHUB_TOKEN<span class="op">=</span><span class="nm">${GITHUB_TOKEN}</span>
+  volumes:
+    - ./vibecode_projects:/app/vibecode_projects  <span class="cm"># Persist user code</span>
+    - ./.vc_history:/app/.vc_history              <span class="cm"># Persist chat history</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ─── 11. SSE ───────────────────────────────────────────── -->
+  <section id="sse">
+    <div id="sse-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>SSE Agent Events</h2>
+    </div>
+
+    <p>The <code>/api/agent-chat</code> endpoint streams Server-Sent Events back to the frontend in real time as the pipeline progresses.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Event Type</th><th>Payload</th><th>Frontend Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="event-chip">agent_start</span></td>
+            <td><code>{node: "planner"}</code></td>
+            <td>Show "Planning..." indicator</td>
+          </tr>
+          <tr>
+            <td><span class="event-chip">agent_done</span></td>
+            <td><code>{node: "planner"}</code></td>
+            <td>Mark node as complete</td>
+          </tr>
+          <tr>
+            <td><span class="event-chip">file_write</span></td>
+            <td><code>{action, path, content}</code></td>
+            <td>Write file to Store.files, refresh tree</td>
+          </tr>
+          <tr>
+            <td><span class="event-chip">agent_shell_cmd</span></td>
+            <td><code>{command, auto_run, is_server}</code></td>
+            <td>Connect WebSocket, run command in terminal</td>
+          </tr>
+          <tr>
+            <td><span class="event-chip">chat_text</span></td>
+            <td><code>{text}</code></td>
+            <td>Render chat response (Marked.js)</td>
+          </tr>
+          <tr>
+            <td><span class="event-chip">pipeline_done</span></td>
+            <td><code>{prompt_tokens, completion_tokens, elapsed_ms}</code></td>
+            <td>Display token usage + timing stats</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── 12. SAFETY ───────────────────────────────────────── -->
+  <section id="safety">
+    <div id="safety-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>Safety Features</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — main.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="cm"># Blocked commands</span>
+BLOCKED <span class="op">=</span> [<span class="st">"rm -rf"</span>, <span class="st">"del /f /s"</span>, <span class="st">"format "</span>, <span class="st">"rd /s"</span>,
+           <span class="st">":(){"</span>, <span class="st">"mkfs"</span>, <span class="st">"dd if="</span>]
+
+<span class="kw">if</span> <span class="fn">any</span>(b <span class="kw">in</span> cmd.<span class="fn">lower</span>() <span class="kw">for</span> b <span class="kw">in</span> BLOCKED):
+    <span class="kw">raise</span> <span class="fn">HTTPException</span>(<span class="nb">400</span>, <span class="st">"Command blocked for safety"</span>)
+
+<span class="cm"># Project sandbox: all commands run inside:</span>
+<span class="cm"># vibecode_projects/{project}/</span>
+<span class="cm"># Cannot access parent directories via path traversal</span></code></pre>
+    </div>
+
+    <ul>
+      <li><strong>Fork bomb blocked</strong> — <code>:(){ :|:& };</code> pattern blocked</li>
+      <li><strong>Disk wipe blocked</strong> — <code>mkfs</code>, <code>dd if=</code>, <code>format</code></li>
+      <li><strong>Recursive delete blocked</strong> — <code>rm -rf</code>, <code>del /f /s</code>, <code>rd /s</code></li>
+      <li><strong>Sandboxed CWD</strong> — all subprocesses run in project directory</li>
+    </ul>
+  </section>
+
+  <!-- ─── 13. GITHUB ───────────────────────────────────────── -->
+  <section id="github">
+    <div id="github-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <h2>GitHub Integration</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Python — main.py</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="fn">@app.post</span>(<span class="st">"/api/github/publish"</span>)
+<span class="kw">async def</span> <span class="fn">publish_to_github</span>(request: PublishRequest):
+    <span class="cm"># 1. Initialize git repo in project folder</span>
+    <span class="cm"># 2. Set user config locally (not global — avoids polluting system git)</span>
+    <span class="cm"># 3. Create repo via GitHub REST API using PAT</span>
+    <span class="cm"># 4. git add . &amp;&amp; git commit &amp;&amp; git push</span>
+    <span class="cm"># Requires: GITHUB_USER + GITHUB_TOKEN (repo scope)</span></code></pre>
+    </div>
+
+    <div class="callout callout-blue">
+      <span class="callout-icon">&#9432;</span>
+      <span>Git config is set <strong>locally per-repo</strong> (not globally) to avoid side effects on the host system. The PAT requires <code>repo</code> scope to create and push to new repositories.</span>
+    </div>
+  </section>
+
+  <!-- ─── 14. Q&A ───────────────────────────────────────────── -->
+  <section id="qa">
+    <div id="qa-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">14</span>
+      <h2>Interview Q&amp;A</h2>
+    </div>
+
+    <p>Click each question to expand the answer.</p>
+
+    <div class="qa-item open">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q1</span>
+        <span class="qa-q-text">Explain the LangGraph agent pipeline</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        Multi-node DAG starting with <strong>intent classification</strong>. <code>node_intent</code> uses keyword matching first (fast, no LLM call) then falls back to LLM classification for ambiguous requests. Coding requests go through <strong>planner → coder → terminal</strong>. Each node receives full pipeline state and returns partial state updates. <strong>LangGraph MemorySaver</strong> persists state per project thread, so the agent maintains context across turns.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q2</span>
+        <span class="qa-q-text">How does WebSocket streaming execution work?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        Subprocess is spawned with <strong>unbuffered I/O</strong> (<code>bufsize=0</code>, <code>text=False</code>). Two daemon threads read <code>stdout</code> and <code>stderr</code> <strong>1 byte at a time</strong> for immediate responsiveness. <code>asyncio.run_coroutine_threadsafe</code> bridges the synchronous threads into the async WebSocket coroutine. Client can inject stdin data or send a kill signal mid-execution.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q3</span>
+        <span class="qa-q-text">How is JSON repair handled for truncated LLM responses?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        When <code>finish_reason == "length"</code> (context limit hit), the response is cut off mid-JSON. The repair function scans backwards with regex looking for <code>}</code> characters. For each candidate position it appends closing brackets to complete the JSON structure, attempts to parse it, and keeps the parse with the <strong>most valid entries in the actions array</strong>. Falls back to <code>{"actions": []}</code> if nothing salvageable.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q4</span>
+        <span class="qa-q-text">Why Vanilla JS for a complex IDE?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        <strong>No build step</strong> — simpler deployment, just serve static files. Direct DOM manipulation is sufficient for this UI. No framework overhead or dependency management. Works offline or from a single HTML file. ~2800 lines is manageable for a solo project. The tradeoff is more verbose event handling, but for an IDE where you control the full stack, that's acceptable.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q5</span>
+        <span class="qa-q-text">How does the proxy route work?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        <code>/proxy/{port}/{path}</code> forwards requests to <code>localhost:{port}</code>. HTML responses get a <code>&lt;base href="/proxy/{port}/"&gt;</code> tag injected into the <code>&lt;head&gt;</code>. This makes all relative URLs — CSS, JS imports, fetch() calls — automatically route through the proxy. Enables <strong>single-port deployment</strong> on Render free tier, where only one port is externally accessible.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q6</span>
+        <span class="qa-q-text">How does process killing work on Windows?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        <strong>The problem:</strong> <code>uvicorn --reload</code> spawns a parent reloader process + a child worker. If you kill just the child worker, the reloader detects it and immediately spawns a new one. <strong>The solution:</strong> Use <code>Get-CimInstance Win32_Process</code> via PowerShell to find the parent PID of the worker, then <code>taskkill /F /T /PID {ppid}</code> kills the <em>entire process tree</em>. On Linux, <code>pkill -P {pid}</code> achieves the same.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q7</span>
+        <span class="qa-q-text">What's the architecture of the frontend editor?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        A <code>&lt;textarea&gt;</code> paired with a separate <strong>line-numbers div</strong> positioned absolutely. Scroll events on the textarea sync the line-numbers div scroll position in real time. Character input triggers debounced <strong>Jedi completion requests</strong> to <code>/api/complete</code>. Tab key intercepts the default focus-loss behavior and inserts spaces. Cursor position is tracked via <code>selectionStart</code> for the line:column status display.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q8</span>
+        <span class="qa-q-text">How do you persist user projects on Render free tier?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        Docker volume mounts map <code>./vibecode_projects</code> and <code>./.vc_history</code> to container paths. <strong>Caveat:</strong> Render free tier has <em>ephemeral disk</em> — volumes are lost on container restart. For true persistence you'd need a <strong>Render Disk</strong> (paid add-on) or an external storage solution like S3 or a database. The current setup works fine for development / demo purposes.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span class="qa-q-num">Q9</span>
+        <span class="qa-q-text">How is the preview pane implemented?</span>
+        <svg class="qa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="qa-a">
+        Two modes toggled by <code>Store.previewMode</code>. <strong>Static mode:</strong> <code>&lt;iframe&gt;</code> loads the HTML file directly from FastAPI's <code>StaticFiles</code> mount — good for pure HTML/CSS/JS projects. <strong>Proxy mode:</strong> <code>&lt;iframe&gt;</code> points to <code>/proxy/8000/</code> which forwards requests to the running sub-project backend on port 8000 — used when the user built a FastAPI app.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 15. DEPLOYMENT ───────────────────────────────────── -->
+  <section id="deploy">
+    <div id="deploy-anchor" class="section-anchor"></div>
+    <div class="section-header">
+      <span class="section-num">15</span>
+      <h2>Deployment</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Bash</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="cm"># Local development</span>
+<span class="kw">cd</span> backend <span class="op">&amp;&amp;</span> python main.py
+
+<span class="cm"># Docker (local)</span>
+docker-compose up --build
+
+<span class="cm"># Render: render.yaml configures auto-deploy from GitHub push</span>
+<span class="cm"># Environment variables required:</span>
+<span class="cm">#   GROQ_API_KEY   — required for all LLM calls</span>
+<span class="cm">#   GITHUB_USER    — optional, enables GitHub publish feature</span>
+<span class="cm">#   GITHUB_TOKEN   — optional, PAT with repo scope</span></code></pre>
+    </div>
+
+    <div class="callout callout-green">
+      <span class="callout-icon">&#9670;</span>
+      <span><strong>Render deploy flow:</strong> Push to GitHub → Render detects <code>render.yaml</code> → pulls Docker image → builds → deploys on single port 8001. The <code>render.yaml</code> maps environment variables from Render's dashboard secrets.</span>
+    </div>
+
+    <h3>Environment Variables</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Variable</th><th>Required</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GROQ_API_KEY</code></td><td>Yes</td><td>Groq API authentication — all LLM calls</td></tr>
+          <tr><td><code>GITHUB_USER</code></td><td>No</td><td>GitHub username for publish feature</td></tr>
+          <tr><td><code>GITHUB_TOKEN</code></td><td>No</td><td>Personal Access Token (repo scope)</td></tr>
+          <tr><td><code>PORT</code></td><td>No</td><td>Server port (default: 8001)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Vibecode — AI-Powered Code Editor &nbsp;|&nbsp; Built with <span>FastAPI + LangGraph + Groq</span></p>
+    <p style="margin-top:6px;">Interview Reference &nbsp;&bull;&nbsp; Generated 2026</p>
+  </footer>
+
+</main>
+
+<script>
+  // ─── Copy Button ─────────────────────────────────────────────
+  function copyCode(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/></svg> Copy`;
+      }, 2000);
+    });
+  }
+
+  // ─── Q&A Toggle ──────────────────────────────────────────────
+  function toggleQA(el) {
+    el.closest('.qa-item').classList.toggle('open');
+  }
+
+  // ─── Scrollspy ───────────────────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('#nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

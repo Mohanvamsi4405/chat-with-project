@@ -1,9 +1,9 @@
 fastapi==0.111.0
 uvicorn[standard]==0.30.1
-groq==0.31.1
-sentence-transformers==3.0.1
-faiss-cpu==1.12.0
-numpy==1.26.4
+groq>=0.9.0
+sentence-transformers>=2.7.0,<3.1.0
+faiss-cpu>=1.7.4
+numpy>=1.24.0,<2.0.0
 python-dotenv==1.0.1
-pydantic==2.11.5
+pydantic>=2.5.0,<3.0.0
 beautifulsoup4==4.12.3

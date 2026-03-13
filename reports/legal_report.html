@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LegalEase AI – Interview Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d1117;
+      --surface:  #161b22;
+      --surface2: #21262d;
+      --border:   #30363d;
+      --text:     #e6edf3;
+      --muted:    #8b949e;
+      --accent:   #f78166;
+      --green:    #3fb950;
+      --blue:     #58a6ff;
+      --purple:   #bc8cff;
+      --yellow:   #e3b341;
+      --sidebar-w: 260px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    /* ══════════════════════════════════════
+       SIDEBAR
+    ══════════════════════════════════════ */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent)22, var(--accent)11);
+      border: 1px solid var(--accent)44;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo .logo-dot {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .sidebar-logo .logo-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .sidebar-logo p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sidebar-nav { padding: 12px 0; flex: 1; }
+
+    .nav-group-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      padding: 8px 20px 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      border-left: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface2);
+      border-left-color: var(--accent)66;
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+      background: var(--accent)11;
+      border-left-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .nav-link .nav-num {
+      font-size: 10px;
+      font-family: 'Fira Code', monospace;
+      color: var(--accent)99;
+      min-width: 18px;
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .sidebar-footer span { color: var(--accent); }
+
+    /* ══════════════════════════════════════
+       MAIN CONTENT
+    ══════════════════════════════════════ */
+    #main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 960px;
+      padding: 48px 48px 80px;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    .header-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+
+    .tag-orange { color: var(--accent); border-color: var(--accent)44; background: var(--accent)11; }
+    .tag-green  { color: var(--green);  border-color: var(--green)44;  background: var(--green)11; }
+    .tag-blue   { color: var(--blue);   border-color: var(--blue)44;   background: var(--blue)11; }
+    .tag-purple { color: var(--purple); border-color: var(--purple)44; background: var(--purple)11; }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 64px;
+      scroll-margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-num {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent)11;
+      border: 1px solid var(--accent)33;
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .info-card .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .info-card .value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .info-card .value.accent { color: var(--accent); }
+
+    /* ── TABLES ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead tr {
+      background: var(--surface2);
+    }
+
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+
+    tbody td {
+      padding: 11px 16px;
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tbody td:first-child {
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: var(--blue);
+    }
+
+    /* ── CODE BLOCKS ── */
+    .code-block-wrap {
+      position: relative;
+      margin: 20px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-lang {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      padding: 3px 10px;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--accent)66;
+    }
+
+    .copy-btn.copied {
+      color: var(--green);
+      border-color: var(--green)66;
+    }
+
+    .copy-btn svg { width: 12px; height: 12px; }
+
+    pre {
+      background: var(--surface);
+      padding: 20px 22px;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    code {
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* Syntax highlighting */
+    .kw  { color: #ff7b72; }   /* keywords: def, return, if, for */
+    .fn  { color: #d2a8ff; }   /* function names */
+    .st  { color: #a5d6ff; }   /* strings */
+    .cm  { color: var(--muted); font-style: italic; } /* comments */
+    .nm  { color: #ffa657; }   /* numbers / names */
+    .op  { color: #e6edf3; }   /* operators / punctuation */
+    .cls { color: #ffa657; }   /* class names */
+    .bi  { color: #79c0ff; }   /* builtins */
+    .dc  { color: var(--muted); } /* decorator */
+
+    /* inline code */
+    p code, li code, td code {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 12.5px;
+      color: var(--accent);
+    }
+
+    /* ── ARCHITECTURE DIAGRAM ── */
+    .arch-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+
+    .arch-diagram pre {
+      background: none;
+      padding: 0;
+      color: var(--text);
+      font-family: 'Fira Code', monospace;
+      font-size: 12.5px;
+      line-height: 1.7;
+      white-space: pre;
+    }
+
+    .arch-diagram .arch-accent { color: var(--accent); }
+    .arch-diagram .arch-green  { color: var(--green); }
+    .arch-diagram .arch-blue   { color: var(--blue); }
+    .arch-diagram .arch-muted  { color: var(--muted); }
+
+    /* ── FUNCTION TABLE ── */
+    .fn-category {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--purple);
+      padding: 10px 16px 6px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Q&A ── */
+    .qa-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .qa-question {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .qa-q-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      background: var(--accent)22;
+      border: 1px solid var(--accent)44;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .qa-question p {
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .qa-answer {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .qa-answer strong { color: var(--text); }
+    .qa-answer .highlight { color: var(--accent); font-weight: 500; }
+
+    /* ── PIPELINE STEPS ── */
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .pipeline-step:not(:last-child) {
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--accent)11;
+      border: 1px solid var(--accent)44;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .step-content .step-title {
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .step-content .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── SESSION STATE ── */
+    .ss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .ss-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .ss-item .ss-key {
+      font-family: 'Fira Code', monospace;
+      font-size: 12.5px;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .ss-item .ss-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── LIMITATIONS ── */
+    .limit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .limit-item:last-child { border-bottom: none; }
+
+    .limit-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+    }
+
+    .limit-icon.warn { color: var(--yellow); }
+    .limit-icon.fix  { color: var(--green); }
+
+    .limit-item .limit-text {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .limit-item .limit-text strong { color: var(--text); font-weight: 500; }
+
+    /* ── SCHEMA ── */
+    .schema-field {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .schema-field:hover { background: var(--surface2); }
+
+    .schema-field .sf-name {
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: var(--blue);
+      min-width: 160px;
+    }
+
+    .schema-field .sf-type {
+      font-size: 12px;
+      color: var(--purple);
+      font-family: 'Fira Code', monospace;
+      min-width: 80px;
+    }
+
+    .schema-field .sf-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── DIVIDER ── */
+    hr.section-div {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── CALLOUT ── */
+    .callout {
+      display: flex;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 16px 0;
+      border-left: 3px solid;
+    }
+
+    .callout.info {
+      background: var(--blue)0d;
+      border-color: var(--blue);
+    }
+
+    .callout.warn {
+      background: var(--yellow)0d;
+      border-color: var(--yellow);
+    }
+
+    .callout.tip {
+      background: var(--green)0d;
+      border-color: var(--green);
+    }
+
+    .callout-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+    .callout-body {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .callout-body strong { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      #sidebar { transform: translateX(-100%); }
+      #main { margin-left: 0; padding: 32px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">
+      <span class="logo-dot"></span>
+      <span class="logo-text">LegalEase AI</span>
+    </div>
+    <p>Interview Reference &mdash; 2024</p>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-group-label">Overview</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">01</span> Project Overview</a>
+    <a href="#s2" class="nav-link"><span class="nav-num">02</span> Tech Stack</a>
+    <a href="#s3" class="nav-link"><span class="nav-num">03</span> Architecture</a>
+
+    <div class="nav-group-label">Reference</div>
+    <a href="#s4" class="nav-link"><span class="nav-num">04</span> Functions (37)</a>
+    <a href="#s5" class="nav-link"><span class="nav-num">05</span> Key Code Snippets</a>
+    <a href="#s6" class="nav-link"><span class="nav-num">06</span> Database Schema</a>
+    <a href="#s7" class="nav-link"><span class="nav-num">07</span> Case Data Structure</a>
+    <a href="#s8" class="nav-link"><span class="nav-num">08</span> Session State</a>
+
+    <div class="nav-group-label">Pipelines</div>
+    <a href="#s9"  class="nav-link"><span class="nav-num">09</span> Voice I/O</a>
+    <a href="#s10" class="nav-link"><span class="nav-num">10</span> Image Analysis</a>
+    <a href="#s11" class="nav-link"><span class="nav-num">11</span> Gemini vs Groq</a>
+
+    <div class="nav-group-label">Interview</div>
+    <a href="#s12" class="nav-link"><span class="nav-num">12</span> Q &amp; A</a>
+    <a href="#s13" class="nav-link"><span class="nav-num">13</span> Limitations</a>
+  </div>
+
+  <div class="sidebar-footer">
+    Built with <span>Gemini API</span> &middot; 1377 lines
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="header-eyebrow">Interview Reference Document</div>
+    <h1>LegalEase AI<br>Multi-Case Legal Analysis</h1>
+    <p>A Streamlit application for lawyers and analysts — upload legal documents, auto-detect multiple cases, RAG chat per case, voice I/O, and OCR on images.</p>
+    <div class="header-tags">
+      <span class="tag tag-orange">Streamlit</span>
+      <span class="tag tag-blue">Gemini API</span>
+      <span class="tag tag-green">EasyOCR</span>
+      <span class="tag tag-purple">FAISS/cosine</span>
+      <span class="tag tag-blue">SQLite Auth</span>
+      <span class="tag tag-orange">RAG</span>
+      <span class="tag tag-green">Voice I/O</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1: Project Overview
+  ══════════════════════════════════════ -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">§ 01</span>
+      <h2>Project Overview</h2>
+    </div>
+
+    <div class="card-grid">
+      <div class="info-card">
+        <div class="label">Project Name</div>
+        <div class="value accent">LegalEase AI</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Codebase</div>
+        <div class="value"><code>streamlit_app.py</code> — 1377 lines</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Architecture</div>
+        <div class="value">Single-file Streamlit App</div>
+      </div>
+      <div class="info-card">
+        <div class="label">LLM Backend</div>
+        <div class="value">Google Gemini 1.5 Flash</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Embedding Dim</div>
+        <div class="value">768-dim (Gemini embedding-001)</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Auth Backend</div>
+        <div class="value">SQLite + bcrypt</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <p style="color:var(--muted); font-size:14px; line-height:1.8;">
+        <strong style="color:var(--text);">Purpose:</strong> Lawyers and legal analysts can upload legal documents in multiple formats (PDF, DOCX, images). The system automatically detects and separates multiple distinct legal cases within a single document, builds a per-case vector store using Gemini embeddings, and enables retrieval-augmented generation (RAG) chat scoped to each individual case. Voice input and output is supported across multiple languages, and embedded images are OCR'd and intelligently matched to the correct case using fuzzy string matching.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2: Tech Stack
+  ══════════════════════════════════════ -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">§ 02</span>
+      <h2>Tech Stack</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Library / Tool</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>streamlit</td><td>Web UI framework — session state, widgets, file uploader</td></tr>
+          <tr><td>PyMuPDF (fitz)</td><td>PDF text extraction + embedded image extraction</td></tr>
+          <tr><td>easyocr</td><td>OCR on images — CPU-only, no Tesseract dependency, 80+ languages</td></tr>
+          <tr><td>numpy</td><td>Numerical operations, embedding vector math</td></tr>
+          <tr><td>pandas</td><td>Data handling, XLSX parsing</td></tr>
+          <tr><td>python-docx</td><td>DOCX text and image extraction via zipfile</td></tr>
+          <tr><td>scikit-learn</td><td><code>cosine_similarity</code> for RAG chunk retrieval</td></tr>
+          <tr><td>google-generativeai</td><td>Gemini LLM (1.5-flash) + Gemini embedding-001</td></tr>
+          <tr><td>SpeechRecognition</td><td>Mic/audio bytes → text via Google Speech API</td></tr>
+          <tr><td>gTTS</td><td>Text → speech MP3 audio output</td></tr>
+          <tr><td>pydub</td><td>Audio format conversion (webm/mp3 → wav)</td></tr>
+          <tr><td>sqlite3 + bcrypt</td><td>User authentication, password hashing</td></tr>
+          <tr><td>fuzzywuzzy</td><td>Fuzzy string matching for image → case assignment</td></tr>
+          <tr><td>python-dateutil</td><td>Date parsing from unstructured case text</td></tr>
+          <tr><td>requests</td><td>Direct REST calls to Gemini embedding API</td></tr>
+          <tr><td>Pillow (PIL)</td><td>Image format conversion for EasyOCR input</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3: Architecture
+  ══════════════════════════════════════ -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">§ 03</span>
+      <h2>Architecture Overview</h2>
+    </div>
+
+    <div class="arch-diagram">
+      <pre>
+<span style="color:var(--accent);font-weight:600;">DOCUMENT UPLOAD</span> (PDF / DOCX / XLSX / Images)
+          ↓
+┌─────────────────────────────────────────────┐
+│         <span style="color:var(--blue);">process_uploaded_files()</span>             │
+│                                             │
+│  ┌───────────────────┐  ┌─────────────────┐ │
+│  │   Text Extract    │  │  Image Extract  │ │
+│  │  (fitz / docx /   │  │  (fitz embeds)  │ │
+│  │   xlsx / txt)     │  └────────┬────────┘ │
+│  └─────────┬─────────┘           ↓          │
+│            │            ┌─────────────────┐ │
+│            │            │ <span style="color:var(--green);">OCR (EasyOCR)</span>  │ │
+│            │            │ <span style="color:var(--purple);">LLM Summary</span>    │ │
+│            │            │ (Gemini Vision) │ │
+│            │            └─────────────────┘ │
+└─────────────────────────────────────────────┘
+          ↓  (combined text)
+┌─────────────────────────────────────────────┐
+│   <span style="color:var(--blue);">extract_all_cases()</span> via Gemini LLM         │
+│   Structured prompt → delimited output      │
+│   <span style="color:var(--blue);">parse_multiple_cases()</span> → list of dicts     │
+└─────────────────────────────────────────────┘
+          ↓  (for each case)
+┌─────────────────────────────────────────────┐
+│  1. Split text → chunks (fixed-size)        │
+│  2. <span style="color:var(--accent);">Gemini embedding-001</span> → 768-dim per chunk │
+│  3. <span style="color:var(--yellow);">fuzzywuzzy</span> image matching (score &gt; 70)  │
+│  4. <span style="color:var(--blue);">generate_case_analysis()</span>                 │
+└─────────────────────────────────────────────┘
+          ↓
+    <span style="color:var(--muted);">USER SELECTS CASE IN SIDEBAR</span>
+          ↓
+┌─────────────────────────────────────────────┐
+│   <span style="color:var(--green);">RAG Chat: handle_legal_query()</span>            │
+│                                             │
+│   ① Embed query  (Gemini 768-dim)           │
+│   ② cosine_similarity vs all chunk embeds  │
+│   ③ top-3 chunks as context                │
+│   ④ Gemini LLM → final response            │
+└─────────────────────────────────────────────┘
+      </pre>
+    </div>
+
+    <div class="callout info" style="margin-top:20px;">
+      <div class="callout-icon">ℹ</div>
+      <div class="callout-body">
+        <strong>Design note:</strong> Each case maintains its own independent chunk list, embedding matrix, image list, and chat history. This allows parallel conversations across multiple cases without cross-contamination of context.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4: Functions Reference
+  ══════════════════════════════════════ -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">§ 04</span>
+      <h2>All Functions Reference (37 total)</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Function</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" class="fn-category">Authentication &amp; User Management (10)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">01</td><td>init_db</td><td>Create SQLite <code>users</code> table and reset-token table on startup</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">02</td><td>add_user</td><td>Insert new user with bcrypt-hashed password into DB</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">03</td><td>authenticate_user</td><td>Verify username + password via <code>bcrypt.checkpw</code></td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">04</td><td>save_user_case_history</td><td>Persist case list to DB as JSON blob per user</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">05</td><td>load_user_case_history</td><td>Restore case list from DB on login</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">06</td><td>generate_reset_token</td><td>Create <code>secrets.token_urlsafe(32)</code> with 1-hour expiry</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">07</td><td>validate_reset_token</td><td>Check token exists and has not expired</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">08</td><td>reset_password</td><td>Update bcrypt hash for given user after token validation</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">09</td><td>update_user_details</td><td>Edit full name, phone, email for authenticated user</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">10</td><td>get_user_details</td><td>Fetch profile fields (full_name, phone, email) from DB</td></tr>
+
+          <tr><td colspan="3" class="fn-category">UI / Session Management (5)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">11</td><td>initialize_session_state</td><td>Set all <code>st.session_state</code> defaults on first run</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">12</td><td>display_auth_forms</td><td>Render login / register tabs with Streamlit forms</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">13</td><td>display_reset_password_form</td><td>Token-gated password reset UI</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">14</td><td>display_user_profile</td><td>Editable profile card in sidebar</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">15</td><td>logout</td><td>Clear session state and reset auth flags</td></tr>
+
+          <tr><td colspan="3" class="fn-category">AI / ML Core (5)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">16</td><td>get_easyocr_reader</td><td>Singleton initializer for <code>easyocr.Reader(['en'], gpu=False)</code></td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">17</td><td>transcribe_audio</td><td>Convert audio bytes → WAV → Google Speech API text</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">18</td><td>generate_embeddings</td><td>REST call to Gemini embedding-001 → 768-dim numpy array</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">19</td><td>llm_image_summary</td><td>Send image bytes to Gemini 1.5-flash Vision for description</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">20</td><td>ocr_image</td><td>EasyOCR text extraction from image bytes; returns text + PIL image</td></tr>
+
+          <tr><td colspan="3" class="fn-category">Document Processing (5)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">21</td><td>generate_text_completion</td><td>Wrapper for Gemini text generation with configurable max_tokens</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">22</td><td>extract_text_from_pdf</td><td>fitz page-by-page text extraction + embedded image list</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">23</td><td>extract_text_from_docx</td><td>python-docx paragraphs + zipfile image extraction</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">24</td><td>extract_text_from_xlsx</td><td>pandas read all sheets, concatenate as plain text</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">25</td><td>is_legal_content</td><td>Heuristic check — keywords (court, petitioner, FIR…) to filter non-legal uploads</td></tr>
+
+          <tr><td colspan="3" class="fn-category">Case Extraction &amp; Analysis (5)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">26</td><td>extract_all_cases</td><td>Structured Gemini prompt → extract all cases from combined text</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">27</td><td>parse_multiple_cases</td><td>Parse <code>=== Case Start/End ===</code> delimited LLM output into list of dicts</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">28</td><td>generate_case_analysis</td><td>Prompt Gemini for summary, entities, legal issues, recommendations</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">29</td><td>parse_analysis_response</td><td>Split LLM analysis text into structured dict by section headers</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">30</td><td>generate_chat_response</td><td>Build RAG prompt with top-3 chunks + judge-mode detection</td></tr>
+
+          <tr><td colspan="3" class="fn-category">RAG Chat (1)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">31</td><td>handle_legal_query</td><td>Embed query → cosine sim → top-3 → <code>generate_chat_response</code></td></tr>
+
+          <tr><td colspan="3" class="fn-category">Display / UI Renderers (5)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">32</td><td>display_case_selection</td><td>Sidebar case list with select, delete, notes</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">33</td><td>display_case_info</td><td>Metadata card: number, parties, date, sections</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">34</td><td>display_case_analysis</td><td>Tabbed view: summary, entities, legal issues, recommendations</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">35</td><td>display_image_analysis</td><td>Grid of matched crime scene images with OCR text + LLM description</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">36</td><td>display_legal_chat</td><td>Per-case chat UI with voice input/output toggle</td></tr>
+
+          <tr><td colspan="3" class="fn-category">Orchestration (1)</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">37</td><td>process_uploaded_files</td><td>Top-level orchestrator: extract → OCR → embed → assign images → store in session</td></tr>
+          <tr><td style="color:var(--muted);font-family:'Fira Code',monospace;font-size:12px;">—</td><td>main</td><td>Entry point: init → auth gate → sidebar → tabs → dispatch to display functions</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5: Code Snippets
+  ══════════════════════════════════════ -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">§ 05</span>
+      <h2>Key Code Snippets</h2>
+    </div>
+
+    <!-- Auth -->
+    <h3 style="color:var(--text);font-size:16px;margin-bottom:12px;font-weight:600;">Authentication (SQLite + bcrypt)</h3>
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">def</span> <span class="fn">add_user</span>(username, password, email, full_name<span class="op">=</span><span class="bi">None</span>, phone_number<span class="op">=</span><span class="bi">None</span>):
+    conn <span class="op">=</span> sqlite3<span class="op">.</span>connect(<span class="st">'users.db'</span>, check_same_thread<span class="op">=</span><span class="bi">False</span>)
+    c <span class="op">=</span> conn<span class="op">.</span>cursor()
+    hashed <span class="op">=</span> bcrypt<span class="op">.</span>hashpw(password<span class="op">.</span>encode(<span class="st">'utf-8'</span>), bcrypt<span class="op">.</span>gensalt())
+    c<span class="op">.</span>execute(
+        <span class="st">'INSERT INTO users (username, password, email, full_name, phone_number) VALUES (?,?,?,?,?)'</span>,
+        (username, hashed, email, full_name, phone_number)
+    )
+    conn<span class="op">.</span>commit()
+
+<span class="kw">def</span> <span class="fn">authenticate_user</span>(username, password):
+    c<span class="op">.</span>execute(<span class="st">'SELECT password FROM users WHERE username=?'</span>, (username,))
+    row <span class="op">=</span> c<span class="op">.</span>fetchone()
+    <span class="kw">if</span> row <span class="kw">and</span> bcrypt<span class="op">.</span>checkpw(password<span class="op">.</span>encode(<span class="st">'utf-8'</span>), row[<span class="nm">0</span>]):
+        <span class="kw">return</span> <span class="bi">True</span>
+    <span class="kw">return</span> <span class="bi">False</span></code></pre>
+    </div>
+
+    <!-- Embeddings -->
+    <h3 style="color:var(--text);font-size:16px;margin:28px 0 12px;font-weight:600;">Gemini Embeddings (768-dim)</h3>
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">def</span> <span class="fn">generate_embeddings</span>(text, api_key):
+    payload <span class="op">=</span> {
+        <span class="st">"model"</span>: <span class="st">"models/embedding-001"</span>,
+        <span class="st">"content"</span>: {<span class="st">"parts"</span>: [{<span class="st">"text"</span>: text}]}
+    }
+    response <span class="op">=</span> requests<span class="op">.</span>post(
+        <span class="st">"https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent"</span>,
+        headers<span class="op">=</span>{<span class="st">"Content-Type"</span>: <span class="st">"application/json"</span>},
+        params<span class="op">=</span>{<span class="st">"key"</span>: api_key},
+        json<span class="op">=</span>payload
+    )
+    <span class="kw">return</span> np<span class="op">.</span>array(response<span class="op">.</span>json()[<span class="st">"embedding"</span>][<span class="st">"values"</span>])  <span class="cm"># 768-dim vector</span></code></pre>
+    </div>
+
+    <!-- OCR -->
+    <h3 style="color:var(--text);font-size:16px;margin:28px 0 12px;font-weight:600;">OCR with EasyOCR</h3>
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">def</span> <span class="fn">get_easyocr_reader</span>():
+    <span class="kw">return</span> easyocr<span class="op">.</span>Reader([<span class="st">'en'</span>], gpu<span class="op">=</span><span class="bi">False</span>, verbose<span class="op">=</span><span class="bi">False</span>)
+
+<span class="kw">def</span> <span class="fn">ocr_image</span>(image_bytes):
+    img_io <span class="op">=</span> io<span class="op">.</span>BytesIO(image_bytes)
+    image <span class="op">=</span> Image<span class="op">.</span>open(img_io)<span class="op">.</span>convert(<span class="st">"RGB"</span>)
+    img_array <span class="op">=</span> np<span class="op">.</span>array(image)
+    results <span class="op">=</span> reader<span class="op">.</span>readtext(img_array)  <span class="cm"># EasyOCR returns [(bbox, text, confidence)]</span>
+    text <span class="op">=</span> <span class="st">" "</span><span class="op">.</span>join([r[<span class="nm">1</span>] <span class="kw">for</span> r <span class="kw">in</span> results])
+    <span class="kw">return</span> text, image</code></pre>
+    </div>
+
+    <!-- Fuzzy matching -->
+    <h3 style="color:var(--text);font-size:16px;margin:28px 0 12px;font-weight:600;">Image → Case Matching (fuzzywuzzy)</h3>
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>case_keywords <span class="op">=</span> [
+    case[<span class="st">'case_number'</span>], case[<span class="st">'petitioner'</span>],
+    case[<span class="st">'respondent'</span>],  case[<span class="st">'location'</span>]
+]
+case_keywords <span class="op">=</span> [kw<span class="op">.</span>lower() <span class="kw">for</span> kw <span class="kw">in</span> case_keywords <span class="kw">if</span> kw <span class="op">!=</span> <span class="st">"N/A"</span>]
+
+<span class="kw">for</span> img_data <span class="kw">in</span> all_images:
+    img_content <span class="op">=</span> img_data[<span class="st">'ocr_text'</span>]<span class="op">.</span>lower() <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> img_data[<span class="st">'llm_summary'</span>]<span class="op">.</span>lower()
+    match_scores <span class="op">=</span> [fuzz<span class="op">.</span>partial_ratio(kw, img_content) <span class="kw">for</span> kw <span class="kw">in</span> case_keywords]
+
+    <span class="cm"># Assign image to case if any keyword matches with score &gt; 70%</span>
+    <span class="kw">if</span> <span class="bi">any</span>(score <span class="op">&gt;</span> <span class="nm">70</span> <span class="kw">for</span> score <span class="kw">in</span> match_scores):
+        case[<span class="st">'crime_scene_summaries'</span>]<span class="op">.</span>append(img_data)</code></pre>
+    </div>
+
+    <!-- RAG -->
+    <h3 style="color:var(--text);font-size:16px;margin:28px 0 12px;font-weight:600;">RAG: handle_legal_query</h3>
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">def</span> <span class="fn">handle_legal_query</span>(query, case_index, language_code, api_key, use_external_llm):
+    case <span class="op">=</span> st<span class="op">.</span>session_state<span class="op">.</span>cases[case_index]
+
+    <span class="cm"># 1. Embed the query (768-dim)</span>
+    query_embedding <span class="op">=</span> generate_embeddings(query, api_key)
+
+    <span class="cm"># 2. Cosine similarity vs all case chunk embeddings</span>
+    similarities <span class="op">=</span> cosine_similarity([query_embedding], case[<span class="st">'embeddings'</span>])[<span class="nm">0</span>]
+
+    <span class="cm"># 3. Get top-3 most similar chunks</span>
+    top_indices <span class="op">=</span> similarities<span class="op">.</span>argsort()[<span class="op">-</span><span class="nm">3</span>:][::<span class="op">-</span><span class="nm">1</span>]
+    context_chunks <span class="op">=</span> [
+        case[<span class="st">'chunks'</span>][i] <span class="kw">for</span> i <span class="kw">in</span> top_indices
+        <span class="kw">if</span> case[<span class="st">'case_number'</span>] <span class="kw">in</span> case[<span class="st">'chunks'</span>][i]
+    ]
+
+    <span class="cm"># 4. Generate LLM response with context</span>
+    <span class="kw">return</span> generate_chat_response(
+        query, context_chunks, case,
+        language_code, api_key, use_external_llm
+    )</code></pre>
+    </div>
+
+    <!-- Case Extraction -->
+    <h3 style="color:var(--text);font-size:16px;margin:28px 0 12px;font-weight:600;">Case Extraction via LLM</h3>
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">def</span> <span class="fn">extract_all_cases</span>(text_content, api_key):
+    prompt <span class="op">=</span> <span class="st">f"""Extract ALL legal cases from the following text.
+    For EACH case provide: Case Type, Case Number, Petitioner, Respondent,
+    Date, Location, Relevant Sections, Brief Summary
+
+    Format each case exactly as:
+    === Case Start ===
+    Case Type: ...
+    Case Number: ...
+    ...
+    === Case End ===
+
+    Text: <span class="op">{</span>text_content[:<span class="nm">20000</span>]<span class="op">}</span>"""</span>
+
+    response <span class="op">=</span> generate_text_completion(prompt, api_key, max_tokens<span class="op">=</span><span class="nm">2000</span>)
+    <span class="kw">return</span> parse_multiple_cases(response)</code></pre>
+    </div>
+
+    <!-- Voice Input -->
+    <h3 style="color:var(--text);font-size:16px;margin:28px 0 12px;font-weight:600;">Voice Input (Speech Recognition)</h3>
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="kw">def</span> <span class="fn">transcribe_audio</span>(audio_bytes, lang_code):
+    r <span class="op">=</span> sr<span class="op">.</span>Recognizer()
+
+    <span class="cm"># Detect format from magic bytes</span>
+    <span class="kw">if</span> audio_bytes<span class="op">.</span>startswith(<span class="st">b'RIFF'</span>):
+        input_format <span class="op">=</span> <span class="st">"wav"</span>
+    <span class="kw">elif</span> audio_bytes<span class="op">.</span>startswith(<span class="st">b'ID3'</span>):
+        input_format <span class="op">=</span> <span class="st">"mp3"</span>
+    <span class="kw">else</span>:
+        input_format <span class="op">=</span> <span class="st">"webm"</span>  <span class="cm"># Browser default</span>
+
+    audio <span class="op">=</span> AudioSegment<span class="op">.</span>from_file(io<span class="op">.</span>BytesIO(audio_bytes), format<span class="op">=</span>input_format)
+    wav_file <span class="op">=</span> io<span class="op">.</span>BytesIO()
+    audio<span class="op">.</span>export(wav_file, format<span class="op">=</span><span class="st">"wav"</span>)
+
+    <span class="kw">with</span> sr<span class="op">.</span>AudioFile(wav_file) <span class="kw">as</span> source:
+        audio_data <span class="op">=</span> r<span class="op">.</span>record(source)
+        <span class="kw">return</span> r<span class="op">.</span>recognize_google(audio_data, language<span class="op">=</span>lang_code)</code></pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 6: Database Schema
+  ══════════════════════════════════════ -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">§ 06</span>
+      <h2>Database Schema</h2>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">sql</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code><span class="cm">-- Primary user table</span>
+<span class="kw">CREATE TABLE</span> users (
+    id            <span class="cls">INTEGER</span> <span class="kw">PRIMARY KEY</span> AUTOINCREMENT,
+    username      <span class="cls">TEXT</span>    <span class="kw">UNIQUE NOT NULL</span>,
+    password      <span class="cls">TEXT</span>    <span class="kw">NOT NULL</span>,   <span class="cm">-- bcrypt hashed</span>
+    email         <span class="cls">TEXT</span>    <span class="kw">UNIQUE NOT NULL</span>,
+    full_name     <span class="cls">TEXT</span>,
+    phone_number  <span class="cls">TEXT</span>
+);
+
+<span class="cm">-- Password reset tokens</span>
+<span class="kw">CREATE TABLE</span> reset_tokens (
+    id         <span class="cls">INTEGER</span> <span class="kw">PRIMARY KEY</span> AUTOINCREMENT,
+    username   <span class="cls">TEXT</span>    <span class="kw">NOT NULL</span>,
+    token      <span class="cls">TEXT</span>    <span class="kw">NOT NULL</span>,   <span class="cm">-- secrets.token_urlsafe(32)</span>
+    expires_at <span class="cls">TEXT</span>    <span class="kw">NOT NULL</span>    <span class="cm">-- ISO datetime, 1-hour window</span>
+);
+
+<span class="cm">-- Case history persisted per user (JSON blob)</span>
+<span class="kw">CREATE TABLE</span> case_history (
+    id         <span class="cls">INTEGER</span> <span class="kw">PRIMARY KEY</span> AUTOINCREMENT,
+    user_id    <span class="cls">INTEGER</span> <span class="kw">REFERENCES</span> users(id),
+    cases_json <span class="cls">TEXT</span>    <span class="kw">NOT NULL</span>
+);</code></pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 7: Case Data Structure
+  ══════════════════════════════════════ -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">§ 07</span>
+      <h2>Case Data Structure</h2>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>case <span class="op">=</span> {
+    <span class="cm"># ── Metadata (from LLM extraction) ──────────────────────────</span>
+    <span class="st">"type_of_case"</span>:          <span class="st">"Criminal"</span>,
+    <span class="st">"case_number"</span>:           <span class="st">"CR-2024-001"</span>,
+    <span class="st">"petitioner"</span>:            <span class="st">"State vs..."</span>,
+    <span class="st">"respondent"</span>:            <span class="st">"Defendant Name"</span>,
+    <span class="st">"date"</span>:                  datetime<span class="op">.</span>date(<span class="nm">2024</span>, <span class="nm">1</span>, <span class="nm">15</span>),
+    <span class="st">"location"</span>:              <span class="st">"High Court, Mumbai"</span>,
+    <span class="st">"sections"</span>:              <span class="st">"IPC 302, 307"</span>,
+    <span class="st">"summary"</span>:               <span class="st">"Brief case summary..."</span>,
+
+    <span class="cm"># ── RAG Vector Store ────────────────────────────────────────</span>
+    <span class="st">"chunks"</span>:                [...],   <span class="cm"># list[str]: fixed-size text chunks</span>
+    <span class="st">"embeddings"</span>:            [...],   <span class="cm"># list[np.ndarray]: 768-dim per chunk</span>
+
+    <span class="cm"># ── Image Analysis ──────────────────────────────────────────</span>
+    <span class="st">"crime_scene_summaries"</span>: [...],   <span class="cm"># list[dict]: matched images</span>
+    <span class="cm"># Each image dict: { 'image_bytes', 'ocr_text', 'llm_summary', 'source' }</span>
+
+    <span class="cm"># ── Chat ────────────────────────────────────────────────────</span>
+    <span class="st">"chat_history"</span>:          [...],   <span class="cm"># list[dict]: { role, content }</span>
+    <span class="st">"manual_notes"</span>:          <span class="st">""</span>,
+
+    <span class="cm"># ── LLM Analysis ────────────────────────────────────────────</span>
+    <span class="st">"analysis"</span>: {
+        <span class="st">"summary"</span>:          <span class="st">"..."</span>,
+        <span class="st">"key_entities"</span>:     <span class="st">"..."</span>,
+        <span class="st">"legal_issues"</span>:     <span class="st">"..."</span>,
+        <span class="st">"recommendations"</span>:  <span class="st">"..."</span>
+    }
+}</code></pre>
+    </div>
+
+    <div class="callout tip" style="margin-top:16px;">
+      <div class="callout-icon">+</div>
+      <div class="callout-body">
+        <strong>Key insight:</strong> Each case is fully self-contained. The <code>embeddings</code> list is a parallel array to <code>chunks</code> — <code>embeddings[i]</code> is the 768-dim vector for <code>chunks[i]</code>. This makes cosine similarity retrieval a single numpy operation.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 8: Session State
+  ══════════════════════════════════════ -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">§ 08</span>
+      <h2>Session State Keys</h2>
+    </div>
+
+    <div class="ss-grid">
+      <div class="ss-item">
+        <div class="ss-key">authenticated</div>
+        <div class="ss-desc">bool — whether user has logged in</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">user_id</div>
+        <div class="ss-desc">int — DB row ID for current user</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">username</div>
+        <div class="ss-desc">str — current user's login handle</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">reset_token</div>
+        <div class="ss-desc">str | None — active password reset token</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">cases</div>
+        <div class="ss-desc">list[dict] — all extracted case objects</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">active_case_index</div>
+        <div class="ss-desc">int — index into cases[] for current view</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">gemini_configured</div>
+        <div class="ss-desc">bool — API key has been validated</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">gemini_api_key</div>
+        <div class="ss-desc">str — Gemini API key (runtime only)</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">processed_file_hash</div>
+        <div class="ss-desc">str — MD5 of last upload (dedup guard)</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">debug_log</div>
+        <div class="ss-desc">list[str] — runtime debug messages</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">easyocr_reader</div>
+        <div class="ss-desc">easyocr.Reader singleton instance</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">voice_language</div>
+        <div class="ss-desc">str — BCP-47 code (e.g. "en-US", "hi-IN")</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">use_voice_output</div>
+        <div class="ss-desc">bool — enable gTTS audio response</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">upload_key</div>
+        <div class="ss-desc">int — force-reset file uploader widget</div>
+      </div>
+      <div class="ss-item">
+        <div class="ss-key">chat_input_key</div>
+        <div class="ss-desc">int — force-reset chat input widget</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 9: Voice I/O Pipeline
+  ══════════════════════════════════════ -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">§ 09</span>
+      <h2>Voice I/O Pipeline</h2>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;">INPUT PATH</p>
+      <div class="pipeline">
+        <div class="pipeline-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Browser Microphone</div>
+            <div class="step-desc">Streamlit audio input widget captures browser mic recording</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Audio Bytes → Format Detection</div>
+            <div class="step-desc">Magic bytes inspection: <code>RIFF</code> → WAV, <code>ID3</code> → MP3, else WebM (browser default)</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">pydub Conversion → WAV</div>
+            <div class="step-desc"><code>AudioSegment.from_file()</code> converts any format to WAV in-memory via <code>io.BytesIO</code></div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">SpeechRecognition → Google Speech API</div>
+            <div class="step-desc"><code>r.recognize_google(audio_data, language=lang_code)</code> — returns transcribed text string</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;">OUTPUT PATH</p>
+      <div class="pipeline">
+        <div class="pipeline-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">LLM Response Text</div>
+            <div class="step-desc">String returned from <code>generate_chat_response()</code></div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">gTTS Synthesis</div>
+            <div class="step-desc"><code>gTTS(text, lang=lang_code)</code> → MP3 bytes written to <code>io.BytesIO</code></div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Streamlit Audio Player</div>
+            <div class="step-desc"><code>st.audio(mp3_bytes, format='audio/mp3')</code> renders inline playback</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout info" style="margin-top:16px;">
+      <div class="callout-icon">ℹ</div>
+      <div class="callout-body">
+        <strong>Supported languages:</strong> English (en-US), Hindi (hi-IN), Telugu (te-IN), Tamil (ta-IN), Kannada (kn-IN), Malayalam (ml-IN) — driven by <code>lang_code</code> BCP-47 parameter passed through both transcription and gTTS.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 10: Image Analysis Pipeline
+  ══════════════════════════════════════ -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">§ 10</span>
+      <h2>Image Analysis Pipeline</h2>
+    </div>
+
+    <div class="card">
+      <div class="pipeline">
+        <div class="pipeline-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Image Extraction</div>
+            <div class="step-desc">PDF: <code>fitz</code> page.get_images() → raw bytes. DOCX: unzip and read <code>word/media/*</code> entries.</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Format Validation</div>
+            <div class="step-desc">Check magic bytes for PNG (<code>\x89PNG</code>) or JPEG (<code>\xFF\xD8</code>). Skip unsupported formats.</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">EasyOCR Text Extraction</div>
+            <div class="step-desc">PIL image → numpy array → <code>reader.readtext()</code> → join all detected text spans.</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Gemini Vision Description</div>
+            <div class="step-desc"><code>gemini-1.5-flash</code> multimodal input → natural language image description (legal context prompt).</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">fuzzywuzzy Case Assignment</div>
+            <div class="step-desc"><code>fuzz.partial_ratio(keyword, ocr_text + llm_summary)</code> for each case keyword. Threshold: score &gt; 70.</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Store in case['crime_scene_summaries']</div>
+            <div class="step-desc">Image dict with <code>image_bytes</code>, <code>ocr_text</code>, <code>llm_summary</code>, <code>source_file</code> appended to matched case.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 11: Gemini vs Groq
+  ══════════════════════════════════════ -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <span class="section-num">§ 11</span>
+      <h2>Gemini vs Groq Design Choice</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>LegalEase Choice</th>
+            <th>Alternative (Groq)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Text Completion</td>
+            <td style="color:var(--green);">Gemini 1.5-flash</td>
+            <td style="color:var(--muted);">Groq / LLaMA (not used)</td>
+          </tr>
+          <tr>
+            <td>Embeddings</td>
+            <td style="color:var(--green);">Gemini embedding-001 (768-dim)</td>
+            <td style="color:var(--muted);">MiniLM (384-dim)</td>
+          </tr>
+          <tr>
+            <td>Vision / Image Analysis</td>
+            <td style="color:var(--green);">Gemini 1.5-flash multimodal</td>
+            <td style="color:var(--muted);">Not available in Groq</td>
+          </tr>
+          <tr>
+            <td>API Style</td>
+            <td style="color:var(--green);">Direct REST + google-generativeai SDK</td>
+            <td style="color:var(--muted);">OpenAI-compatible REST</td>
+          </tr>
+          <tr>
+            <td>Embedding Dimensions</td>
+            <td style="color:var(--green);">768 (higher resolution)</td>
+            <td style="color:var(--muted);">384 (sentence-transformers)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn" style="margin-top:16px;">
+      <div class="callout-icon">!</div>
+      <div class="callout-body">
+        <strong>Why not Groq?</strong> The vision model requirement for image analysis is the critical factor — Gemini 1.5-flash handles both text and image inputs in a single API, eliminating the need for a separate vision provider. The <code>use_external_llm</code> flag in <code>handle_legal_query</code> was scaffolded for future Groq integration but defaults to Gemini.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 12: Q&A
+  ══════════════════════════════════════ -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <span class="section-num">§ 12</span>
+      <h2>Interview Q &amp; A</h2>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q1</div>
+        <p>How does case detection work?</p>
+      </div>
+      <div class="qa-answer">
+        All uploaded document text is concatenated and passed to <strong>Gemini via a structured prompt</strong> in <code>extract_all_cases()</code>. The prompt instructs the model to extract every distinct legal case using a <span class="highlight">=== Case Start === ... === Case End ===</span> delimiter format. <code>parse_multiple_cases()</code> then iterates through the LLM output line-by-line, splitting on these delimiters and parsing key-value pairs (Case Type, Case Number, Petitioner, etc.) into a Python dict per case. <code>python-dateutil</code> handles flexible date string parsing.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q2</div>
+        <p>How are images matched to cases?</p>
+      </div>
+      <div class="qa-answer">
+        Two signals are computed per image: <strong>EasyOCR</strong> extracts raw text visible in the image, and <strong>Gemini Vision</strong> (gemini-1.5-flash) generates a natural language description. These are concatenated. For each case, the candidate keywords — <span class="highlight">case_number, petitioner, respondent, location</span> — are compared against this combined string using <code>fuzz.partial_ratio()</code>. If any keyword scores above 70, the image is appended to that case's <code>crime_scene_summaries</code>. This is a best-effort heuristic — unmatched images are discarded.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q3</div>
+        <p>Explain the RAG implementation.</p>
+      </div>
+      <div class="qa-answer">
+        During document ingestion, each case's full text is split into fixed-size chunks. Every chunk is embedded using <strong>Gemini embedding-001</strong> (REST API call) producing a 768-dimensional float vector. At query time, <code>handle_legal_query()</code> embeds the user's question the same way, then calls <code>cosine_similarity([query_embedding], case['embeddings'])</code> from scikit-learn. The top-3 indices by score become the context chunks injected into the <strong>Gemini LLM prompt</strong>. No external vector database (Pinecone/Chroma) is used — all data lives in <code>st.session_state</code>.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q4</div>
+        <p>How does authentication work?</p>
+      </div>
+      <div class="qa-answer">
+        Users are stored in a local <strong>SQLite</strong> database (<code>users.db</code>). Passwords are hashed at registration with <strong>bcrypt.hashpw</strong> using a random salt. Login calls <code>bcrypt.checkpw</code> — the raw password is never stored. Password reset uses <strong>secrets.token_urlsafe(32)</strong> stored in a <code>reset_tokens</code> table with a 1-hour expiry timestamp. Session state tracks <code>authenticated</code>, <code>user_id</code>, and <code>username</code> after successful login.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q5</div>
+        <p>How does voice input work?</p>
+      </div>
+      <div class="qa-answer">
+        The browser records audio (typically WebM format). <code>transcribe_audio()</code> inspects the magic bytes to detect the actual format (<code>RIFF</code>=WAV, <code>ID3</code>=MP3, else WebM). <strong>pydub's AudioSegment</strong> reads the original format and re-exports it as WAV into an in-memory <code>io.BytesIO</code> buffer. The <strong>SpeechRecognition</strong> library reads this WAV buffer and calls <strong>Google Speech API</strong> with the <code>language=lang_code</code> parameter for multilingual support. The returned text feeds directly into the RAG chat pipeline.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q6</div>
+        <p>Why EasyOCR over Tesseract?</p>
+      </div>
+      <div class="qa-answer">
+        <strong>Tesseract requires a system-level binary installation</strong> (OS package), which causes deployment friction on cloud platforms. EasyOCR is a pure Python library installable via pip with no system dependencies. It supports <strong>80+ languages</strong> out of the box, uses a deep learning model for better accuracy on low-quality or rotated scans, and runs on CPU without GPU setup (<code>gpu=False</code>). The tradeoff is slower inference speed vs Tesseract on large images.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q7</div>
+        <p>How is multi-case handling done?</p>
+      </div>
+      <div class="qa-answer">
+        A single upload can contain multiple distinct legal cases. The LLM parses the combined text and returns <strong>N separate case blocks</strong>. Each case becomes an independent dict in <code>st.session_state.cases[]</code>. The case gets its own chunk list, embedding matrix, image assignments, chat history, and analysis — completely isolated. The user selects which case to view via <code>active_case_index</code>. Case history is persisted to SQLite as a JSON blob per user session.
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q8</div>
+        <p>What is judge mode in chat?</p>
+      </div>
+      <div class="qa-answer">
+        Inside <code>generate_chat_response()</code>, the query text is scanned for keywords like <span class="highlight">"judge"</span>, <span class="highlight">"win"</span>, <span class="highlight">"guilty"</span>, <span class="highlight">"verdict"</span>. If detected, a <strong>judge-mode system prompt</strong> is used instead of the default RAG prompt — it asks Gemini to reason through the evidence like a judge and provide a speculative legal judgment. Regular queries use a strict factual RAG-only prompt that confines responses to the retrieved context chunks, reducing hallucination risk.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 13: Limitations & Improvements
+  ══════════════════════════════════════ -->
+  <section class="section" id="s13">
+    <div class="section-header">
+      <span class="section-num">§ 13</span>
+      <h2>Limitations &amp; Potential Improvements</h2>
+    </div>
+
+    <div class="card">
+      <div class="limit-item">
+        <svg class="limit-icon warn" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <div class="limit-text"><strong>Single-file monolith (1377 lines)</strong> — Should be refactored into modules: <code>auth.py</code>, <code>ocr.py</code>, <code>rag.py</code>, <code>ui/</code> etc. for maintainability and testability.</div>
+      </div>
+      <div class="limit-item">
+        <svg class="limit-icon warn" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <div class="limit-text"><strong>API key in session state</strong> — Gemini API key is stored in <code>st.session_state</code> rather than server-side environment variables or a secrets manager. Risk of exposure in multi-user deployments.</div>
+      </div>
+      <div class="limit-item">
+        <svg class="limit-icon warn" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <div class="limit-text"><strong>No streaming responses</strong> — LLM responses are returned in full before display. Streaming (<code>stream=True</code>) would improve perceived latency for long legal analyses.</div>
+      </div>
+      <div class="limit-item">
+        <svg class="limit-icon warn" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <div class="limit-text"><strong>Hard-coded fuzzy threshold (70)</strong> — Image-to-case matching threshold is not tunable. Low-quality scans or abbreviated case numbers may score below 70 and be missed.</div>
+      </div>
+      <div class="limit-item">
+        <svg class="limit-icon warn" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <div class="limit-text"><strong>No pagination for large documents</strong> — Text is truncated at 20,000 characters for case extraction (<code>text_content[:20000]</code>). Very large filings may lose later case data.</div>
+      </div>
+      <div class="limit-item">
+        <svg class="limit-icon warn" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <div class="limit-text"><strong>EasyOCR CPU performance</strong> — Processing high-resolution images on CPU is slow (5-30s per image). A GPU instance or async processing queue would improve throughput significantly.</div>
+      </div>
+      <div class="limit-item" style="border-bottom:none;">
+        <svg class="limit-icon fix" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
+        <div class="limit-text" style="color:var(--green);"><strong>Future improvements:</strong> Add async embedding with <code>asyncio</code>, replace in-memory FAISS with persistent ChromaDB, add streaming via Gemini streaming API, implement role-based access for law firms, add PDF export of analysis reports.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ── COPY BUTTON ──
+  function copyCode(btn) {
+    const pre = btn.closest('.code-block-wrap').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = `
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
+        Copied!`;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = `
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy`;
+      }, 2000);
+    });
+  }
+
+  // ── ACTIVE NAV HIGHLIGHT ON SCROLL ──
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

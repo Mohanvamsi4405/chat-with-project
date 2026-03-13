@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBot — Interview Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d1117;
+      --surface:  #161b22;
+      --surface2: #21262d;
+      --border:   #30363d;
+      --text:     #e6edf3;
+      --muted:    #8b949e;
+      --purple:   #8b5cf6;
+      --purple-dim: #6d28d9;
+      --green:    #3fb950;
+      --blue:     #2563eb;
+      --blue-light: #58a6ff;
+      --red:      #f85149;
+      --orange:   #d29922;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ───────────────────────────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 260px;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    #sidebar::-webkit-scrollbar { width: 4px; }
+    #sidebar::-webkit-scrollbar-track { background: transparent; }
+    #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--purple-dim), var(--purple));
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo .logo-badge span { font-size: 18px; }
+
+    .sidebar-logo p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .sidebar-nav { padding: 12px 0; flex: 1; }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 20px 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      border-left: 2px solid transparent;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface2);
+    }
+
+    .nav-link.active {
+      color: var(--purple);
+      border-left-color: var(--purple);
+      background: rgba(139,92,246,0.08);
+      font-weight: 500;
+    }
+
+    .nav-link .nav-icon {
+      font-size: 14px;
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+    }
+
+    .nav-num {
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+      color: var(--purple);
+      opacity: 0.7;
+      margin-left: auto;
+    }
+
+    /* ── MAIN CONTENT ──────────────────────────────────────── */
+    #main {
+      margin-left: 260px;
+      flex: 1;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ────────────────────────────────────────────── */
+    #header {
+      background: linear-gradient(135deg, #0d1117 0%, #1a0a2e 50%, #0d1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 48px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #header::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: 100px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139,92,246,0.15);
+      border: 1px solid rgba(139,92,246,0.3);
+      color: var(--purple);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .header-title {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #e6edf3 30%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .header-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .header-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Fira Code', monospace;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .tag:hover { border-color: var(--purple); color: var(--purple); }
+    .tag.purple { border-color: rgba(139,92,246,0.4); color: var(--purple); background: rgba(139,92,246,0.08); }
+    .tag.green  { border-color: rgba(63,185,80,0.4);  color: var(--green);  background: rgba(63,185,80,0.08); }
+    .tag.blue   { border-color: rgba(37,99,235,0.4);  color: var(--blue-light); background: rgba(37,99,235,0.08); }
+
+    /* ── CONTENT WRAPPER ───────────────────────────────────── */
+    #content { padding: 0 48px 80px; }
+
+    /* ── SECTIONS ──────────────────────────────────────────── */
+    .section {
+      padding-top: 60px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: var(--purple);
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── CARDS ─────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(139,92,246,0.3);
+      transform: translateY(-1px);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--purple);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card p { color: var(--muted); font-size: 14px; }
+
+    /* ── INFO BOX ──────────────────────────────────────────── */
+    .info-box {
+      background: rgba(37,99,235,0.08);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .info-box strong { color: var(--blue-light); }
+
+    .success-box {
+      background: rgba(63,185,80,0.08);
+      border: 1px solid rgba(63,185,80,0.25);
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .success-box strong { color: var(--green); }
+
+    .purple-box {
+      background: rgba(139,92,246,0.08);
+      border: 1px solid rgba(139,92,246,0.25);
+      border-left: 3px solid var(--purple);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .purple-box strong { color: var(--purple); }
+
+    /* ── TABLE ─────────────────────────────────────────────── */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead { background: var(--surface2); }
+
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    td.lib  { font-family: 'Fira Code', monospace; color: var(--blue-light); font-size: 12px; }
+    td.ver  { font-family: 'Fira Code', monospace; color: var(--green); font-size: 12px; }
+    td.desc { color: var(--muted); }
+
+    /* ── CODE BLOCK ────────────────────────────────────────── */
+    .code-wrap {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 8px 16px;
+    }
+
+    .code-lang {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .copy-btn:hover { border-color: var(--purple); color: var(--purple); background: rgba(139,92,246,0.08); }
+    .copy-btn.copied { border-color: var(--green); color: var(--green); background: rgba(63,185,80,0.08); }
+
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0 0 10px 10px;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    pre::-webkit-scrollbar { height: 4px; }
+    pre::-webkit-scrollbar-track { background: transparent; }
+    pre::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* Syntax highlight classes */
+    .kw   { color: #ff7b72; }       /* keywords: def, return, from, import, for, if, in */
+    .fn   { color: #d2a8ff; }       /* function names */
+    .str  { color: #a5d6ff; }       /* strings */
+    .num  { color: #79c0ff; }       /* numbers */
+    .cm   { color: #8b949e; font-style: italic; } /* comments */
+    .cls  { color: #ffa657; }       /* class names */
+    .prm  { color: #e6edf3; }       /* params / plain text */
+    .op   { color: #ff7b72; }       /* operators */
+    .dec  { color: var(--green); }  /* decorators */
+    .blt  { color: #79c0ff; }       /* builtins (len, str, etc.) */
+
+    /* ── ASCII DIAGRAM ─────────────────────────────────────── */
+    .ascii-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 0 10px 10px 0;
+      padding: 24px 28px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--muted);
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    .ascii-box .step  { color: var(--text); font-weight: 500; }
+    .ascii-box .arrow { color: var(--purple); }
+    .ascii-box .note  { color: var(--green); font-size: 12px; }
+    .ascii-box .bracket { color: var(--blue-light); }
+
+    /* ── FILE TREE ─────────────────────────────────────────── */
+    .file-tree {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 24px;
+    }
+
+    .file-tree .dir  { color: var(--blue-light); font-weight: 500; }
+    .file-tree .file { color: var(--text); }
+    .file-tree .comment { color: var(--muted); font-size: 12px; }
+    .file-tree .tree { color: var(--border); }
+
+    /* ── FLOW STEPS ────────────────────────────────────────── */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .flow-step:hover {
+      border-color: rgba(139,92,246,0.35);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      position: absolute;
+      top: -10px; left: 16px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 10px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      padding-top: 4px;
+    }
+
+    .step-desc { font-size: 13px; color: var(--muted); }
+    .step-tech {
+      margin-top: 10px;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--green);
+      background: rgba(63,185,80,0.08);
+      border: 1px solid rgba(63,185,80,0.2);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ── SESSION STATE ─────────────────────────────────────── */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--purple);
+      border-radius: 8px;
+      padding: 16px;
+      transition: transform 0.2s;
+    }
+
+    .state-card:hover { transform: translateY(-2px); }
+
+    .state-key {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    .state-type {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .state-desc { font-size: 13px; color: var(--muted); }
+
+    /* ── Q&A CARDS ─────────────────────────────────────────── */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .qa-card:hover { border-color: rgba(139,92,246,0.3); }
+
+    .qa-question {
+      background: var(--surface2);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qa-q-badge {
+      background: linear-gradient(135deg, var(--purple-dim), var(--purple));
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .qa-q-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .qa-answer {
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .qa-a-badge {
+      background: rgba(63,185,80,0.15);
+      border: 1px solid rgba(63,185,80,0.3);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .qa-a-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .qa-a-text strong { color: var(--text); }
+    .qa-a-text code {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--blue-light);
+    }
+
+    /* ── IMPROVEMENT LIST ──────────────────────────────────── */
+    .improve-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .improve-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .improve-list li:hover { border-color: rgba(63,185,80,0.3); color: var(--text); }
+
+    .improve-list li::before {
+      content: '→';
+      color: var(--green);
+      font-family: 'Fira Code', monospace;
+      flex-shrink: 0;
+    }
+
+    /* ── DEPLOYMENT ────────────────────────────────────────── */
+    .deploy-steps {
+      counter-reset: deploy;
+      list-style: none;
+    }
+
+    .deploy-steps li {
+      counter-increment: deploy;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .deploy-steps li:last-child { border-bottom: none; }
+
+    .deploy-steps li::before {
+      content: counter(deploy);
+      background: var(--purple);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .deploy-steps li code {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--green);
+    }
+
+    /* ── BACK TO TOP ───────────────────────────────────────── */
+    #back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.2s;
+      z-index: 200;
+      box-shadow: 0 4px 16px rgba(139,92,246,0.4);
+    }
+
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-2px); }
+
+    /* ── DEEP-DIVE GRID ────────────────────────────────────── */
+    .deep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .deep-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .deep-card:hover {
+      border-color: rgba(139,92,246,0.3);
+      transform: translateY(-2px);
+    }
+
+    .deep-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deep-card-title .badge {
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+      background: rgba(139,92,246,0.12);
+      border: 1px solid rgba(139,92,246,0.2);
+      color: var(--purple);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .deep-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .deep-card p + p { margin-top: 8px; }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #sidebar { display: none; }
+      #main { margin-left: 0; }
+      #content { padding: 0 20px 60px; }
+      #header { padding: 40px 20px 32px; }
+    }
+
+    /* ── SCROLLBAR ─────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    /* ── MISC ──────────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+    .inline-code {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--blue-light);
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    .fn-section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--purple);
+    }
+
+    .fn-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: 'Fira Code', monospace;
+      margin-bottom: 10px;
+    }
+
+    .fn-meta span { color: var(--green); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge"><span>⚕</span> MediBot</div>
+    <p>Interview Reference Sheet — Medical PDF Chat Assistant</p>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-label">Navigation</div>
+    <a class="nav-link active" href="#overview">
+      <span class="nav-icon">📋</span> Project Overview <span class="nav-num">01</span>
+    </a>
+    <a class="nav-link" href="#techstack">
+      <span class="nav-icon">📦</span> Tech Stack <span class="nav-num">02</span>
+    </a>
+    <a class="nav-link" href="#architecture">
+      <span class="nav-icon">🏗</span> Architecture <span class="nav-num">03</span>
+    </a>
+    <a class="nav-link" href="#structure">
+      <span class="nav-icon">📁</span> File Structure <span class="nav-num">04</span>
+    </a>
+    <a class="nav-link" href="#functions">
+      <span class="nav-icon">⚙</span> Key Functions <span class="nav-num">05</span>
+    </a>
+    <a class="nav-link" href="#deepdive">
+      <span class="nav-icon">🔬</span> RAG Deep Dive <span class="nav-num">06</span>
+    </a>
+    <a class="nav-link" href="#dataflow">
+      <span class="nav-icon">🔄</span> Data Flow <span class="nav-num">07</span>
+    </a>
+    <a class="nav-link" href="#session">
+      <span class="nav-icon">💾</span> Session State <span class="nav-num">08</span>
+    </a>
+    <a class="nav-link" href="#qa">
+      <span class="nav-icon">💬</span> Interview Q&amp;A <span class="nav-num">09</span>
+    </a>
+    <a class="nav-link" href="#improvements">
+      <span class="nav-icon">🚀</span> Improvements <span class="nav-num">10</span>
+    </a>
+    <a class="nav-link" href="#deployment">
+      <span class="nav-icon">🚢</span> Deployment <span class="nav-num">11</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════════ -->
+<div id="main">
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="header-badge">⚕ Interview Reference — v1.0 — 2025</div>
+    <h1 class="header-title">MediBot</h1>
+    <p class="header-sub">Medical PDF Chat Assistant powered by RAG, FAISS, and Groq LLM — a comprehensive interview reference sheet covering architecture, code, and Q&amp;A.</p>
+    <div class="header-tags">
+      <span class="tag purple">RAG Pipeline</span>
+      <span class="tag purple">FAISS Vector DB</span>
+      <span class="tag blue">Groq LLM</span>
+      <span class="tag blue">LangChain</span>
+      <span class="tag green">Streamlit UI</span>
+      <span class="tag green">HuggingFace Embeddings</span>
+      <span class="tag">Python 3.10+</span>
+      <span class="tag">all-MiniLM-L6-v2</span>
+      <span class="tag">llama-3.3-70b</span>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <!-- ═══════════════════ 1. OVERVIEW ═══════════════════════ -->
+    <section class="section" id="overview">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Project Overview</h2>
+      </div>
+
+      <div class="purple-box">
+        <strong>One-liner pitch:</strong> MediBot is a Retrieval-Augmented Generation (RAG) chatbot that lets users upload medical PDFs and ask natural-language questions, grounding LLM answers exclusively in the uploaded documents via FAISS vector similarity search and Groq's llama-3.3-70b-versatile.
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Project Identity</div>
+          <table style="width:100%;border-collapse:collapse;">
+            <tr><td style="padding:4px 0;color:var(--muted);font-size:13px;width:100px;">Name</td><td style="padding:4px 0;font-size:13px;">MediBot / MediChat Pro</td></tr>
+            <tr><td style="padding:4px 0;color:var(--muted);font-size:13px;">Type</td><td style="padding:4px 0;font-size:13px;">RAG Chatbot</td></tr>
+            <tr><td style="padding:4px 0;color:var(--muted);font-size:13px;">Domain</td><td style="padding:4px 0;font-size:13px;">Medical / Healthcare</td></tr>
+            <tr><td style="padding:4px 0;color:var(--muted);font-size:13px;">Interface</td><td style="padding:4px 0;font-size:13px;">Streamlit Web App</td></tr>
+            <tr><td style="padding:4px 0;color:var(--muted);font-size:13px;">Main file</td><td style="padding:4px 0;font-size:13px;font-family:'Fira Code',monospace;color:var(--blue-light);">main.py (216 lines)</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">Core Purpose</div>
+          <p style="margin-bottom:10px;">Enable clinicians, students, and researchers to query medical PDF documents using plain English — without hallucination, because answers are constrained to retrieved document chunks.</p>
+          <p><strong style="color:var(--text);">Key constraint:</strong> The system prompt explicitly instructs the LLM to answer <em>only</em> from provided context, or state that the information is not available.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">GitHub Repo</div>
+          <p style="margin-bottom:6px;font-size:13px;">Host the project on GitHub with the following structure:</p>
+          <p style="font-family:'Fira Code',monospace;font-size:12px;color:var(--green);">github.com/&lt;your-username&gt;/MediBot</p>
+          <p style="margin-top:8px;font-size:13px;">Include README with setup instructions, requirements.txt pinned versions, and a demo GIF.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">What Makes It Stand Out</div>
+          <ul style="list-style:none;font-size:13px;color:var(--muted);">
+            <li style="padding:3px 0;">→ Zero hallucination by design (context-only prompting)</li>
+            <li style="padding:3px 0;">→ Fully local embeddings — no OpenAI cost for indexing</li>
+            <li style="padding:3px 0;">→ Sub-second FAISS similarity search</li>
+            <li style="padding:3px 0;">→ Modular architecture (5 focused utility files)</li>
+            <li style="padding:3px 0;">→ Pure session-state — no database required</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 2. TECH STACK ═════════════════════ -->
+    <section class="section" id="techstack">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Tech Stack</h2>
+      </div>
+
+      <div class="info-box">
+        <strong>Tip:</strong> Mention that the embedding model runs entirely on CPU via <code style="font-family:'Fira Code',monospace;font-size:11px;color:var(--blue-light);">faiss-cpu</code> and <code style="font-family:'Fira Code',monospace;font-size:11px;color:var(--blue-light);">sentence-transformers</code> — no GPU required for indexing or retrieval. Only the LLM call goes over the network (Groq API).
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Library / Tool</th>
+              <th>Version</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lib">streamlit</td>
+              <td class="ver">≥ 1.35</td>
+              <td class="desc">Web UI framework — chat interface, file uploader, session state</td>
+            </tr>
+            <tr>
+              <td class="lib">langchain-core</td>
+              <td class="ver">≥ 0.2</td>
+              <td class="desc">Base abstractions for LLMs, prompts, and runnables</td>
+            </tr>
+            <tr>
+              <td class="lib">langchain-community</td>
+              <td class="ver">≥ 0.2</td>
+              <td class="desc">FAISS vector store wrapper, document loaders</td>
+            </tr>
+            <tr>
+              <td class="lib">langchain-text-splitters</td>
+              <td class="ver">≥ 0.2</td>
+              <td class="desc">RecursiveCharacterTextSplitter for chunking</td>
+            </tr>
+            <tr>
+              <td class="lib">langchain-groq</td>
+              <td class="ver">≥ 0.1</td>
+              <td class="desc">ChatGroq wrapper — connects to Groq's inference API</td>
+            </tr>
+            <tr>
+              <td class="lib">langchain-huggingface</td>
+              <td class="ver">≥ 0.0.3</td>
+              <td class="desc">HuggingFaceEmbeddings — loads sentence-transformer models</td>
+            </tr>
+            <tr>
+              <td class="lib">sentence-transformers</td>
+              <td class="ver">≥ 2.7</td>
+              <td class="desc">all-MiniLM-L6-v2 — 22M param embedding model, 384-dim</td>
+            </tr>
+            <tr>
+              <td class="lib">faiss-cpu</td>
+              <td class="ver">≥ 1.8</td>
+              <td class="desc">Facebook AI Similarity Search — IndexFlatL2 nearest neighbor</td>
+            </tr>
+            <tr>
+              <td class="lib">pypdf</td>
+              <td class="ver">≥ 4.0</td>
+              <td class="desc">PDF text extraction — iterates pages, handles multi-PDF</td>
+            </tr>
+            <tr>
+              <td class="lib">numpy</td>
+              <td class="ver">≥ 1.26</td>
+              <td class="desc">Numerical operations for vector math (FAISS dependency)</td>
+            </tr>
+            <tr>
+              <td class="lib">Groq API Model</td>
+              <td class="ver">llama-3.3-70b-versatile</td>
+              <td class="desc">70B parameter Llama model — handles medical Q&amp;A reasoning</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="success-box">
+        <strong>Interview mention:</strong> The split between local embeddings (HuggingFace/sentence-transformers) and cloud LLM (Groq) is a deliberate architectural choice — embedding is cheap and repetitive (every chunk, every session), so keeping it local avoids API costs. LLM inference is a one-time call per question and benefits from Groq's blazing-fast inference hardware.
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 3. ARCHITECTURE ═══════════════════ -->
+    <section class="section" id="architecture">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Architecture Diagram</h2>
+      </div>
+
+      <div class="ascii-box">
+<span class="step">USER UPLOADS PDF(s)</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[PDF Extraction]</span>       <span class="note">— pypdf, iterates all pages → concatenates text</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[Text Chunking]</span>        <span class="note">— RecursiveCharacterTextSplitter</span>
+                         <span class="note">  chunk_size=1000, chunk_overlap=200</span>
+                         <span class="note">  Split hierarchy: paragraphs → sentences → words → chars</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[Embeddings]</span>           <span class="note">— HuggingFaceEmbeddings</span>
+                         <span class="note">  model: all-MiniLM-L6-v2 → 384-dimensional vectors</span>
+                         <span class="note">  Runs on CPU, ~22M parameters</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[FAISS Index]</span>          <span class="note">— faiss-cpu, IndexFlatL2</span>
+                         <span class="note">  Stores all chunk vectors in st.session_state</span>
+                         <span class="note">  In-memory, rebuilt per session</span>
+<span class="arrow">       ↓</span>
+<span class="step">USER ASKS QUESTION</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[FAISS Similarity Search]</span>  <span class="note">→ top-k=4 most relevant chunks</span>
+                             <span class="note">  L2 distance over 384-dim space</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[Context Building]</span>     <span class="note">— "\n\n".join([doc.page_content for doc in relevant_docs])</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[LLM Prompt Assembly]</span>  <span class="note">— ChatGroq (llama-3.3-70b-versatile)</span>
+                         <span class="note">  temperature=0.7</span>
+                         <span class="note">  Custom "MediChat Pro" system prompt</span>
+                         <span class="note">  Injected: {context} + {user_question}</span>
+<span class="arrow">       ↓</span>
+<span class="bracket">[Groq API Call]</span>        <span class="note">— chat_model.invoke(system_prompt)</span>
+<span class="arrow">       ↓</span>
+<span class="step">RESPONSE → Streamlit chat UI  (response.content)</span>
+      </div>
+
+      <div class="info-box">
+        <strong>Key insight:</strong> The FAISS index is stored in <code style="font-family:'Fira Code',monospace;font-size:11px;">st.session_state.vectorstore</code> after first upload, so subsequent questions in the same session reuse the index without re-embedding — only the similarity search runs again (milliseconds).
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 4. FILE STRUCTURE ═════════════════ -->
+    <section class="section" id="structure">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Project File Structure</h2>
+      </div>
+
+      <div class="file-tree">
+<span class="dir">MediBot/</span>
+<span class="tree">├── </span><span class="file">main.py</span>                     <span class="comment"># Main Streamlit app — 216 lines</span>
+<span class="tree">│                               </span><span class="comment"># Session state init, upload handling,</span>
+<span class="tree">│                               </span><span class="comment"># RAG pipeline orchestration, chat loop</span>
+<span class="tree">│</span>
+<span class="tree">├── </span><span class="file">requirements.txt</span>            <span class="comment"># Pinned dependencies</span>
+<span class="tree">│</span>
+<span class="tree">└── </span><span class="dir">App/</span>
+<span class="tree">    ├── </span><span class="file">chat_utils.py</span>           <span class="comment"># LLM initialization & invocation</span>
+<span class="tree">    │                           </span><span class="comment"># get_chat_model(), ask_chat_model()</span>
+<span class="tree">    │</span>
+<span class="tree">    ├── </span><span class="file">config.py</span>               <span class="comment"># API key configuration</span>
+<span class="tree">    │                           </span><span class="comment"># GROQ_API_KEY constant</span>
+<span class="tree">    │</span>
+<span class="tree">    ├── </span><span class="file">pdf_utils.py</span>            <span class="comment"># PDF text extraction</span>
+<span class="tree">    │                           </span><span class="comment"># extract_text_from_pdf() via pypdf</span>
+<span class="tree">    │</span>
+<span class="tree">    ├── </span><span class="file">ui.py</span>                   <span class="comment"># Streamlit upload widget</span>
+<span class="tree">    │                           </span><span class="comment"># File uploader component, sidebar UI</span>
+<span class="tree">    │</span>
+<span class="tree">    └── </span><span class="file">vectorstore_utils.py</span>    <span class="comment"># FAISS index creation & search</span>
+<span class="tree">                                </span><span class="comment"># create_faiss_store_create(), retrive_top_k()</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Separation of Concerns</div>
+          <p>Each utility file has a single responsibility. <code class="inline-code">main.py</code> acts as the orchestrator — it imports from all modules and wires the pipeline together. This makes individual components testable in isolation.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Interview Talking Point</div>
+          <p>The modular design means that swapping the embedding model (e.g., from <code class="inline-code">all-MiniLM-L6-v2</code> to <code class="inline-code">bge-large</code>) only requires changing <code class="inline-code">vectorstore_utils.py</code> — the rest of the pipeline is unchanged.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 5. KEY FUNCTIONS ══════════════════ -->
+    <section class="section" id="functions">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Key Functions</h2>
+      </div>
+
+      <!-- extract_text_from_pdf -->
+      <div class="fn-section-title">extract_text_from_pdf</div>
+      <div class="fn-meta">File: <span>App/pdf_utils.py</span> &nbsp;|&nbsp; Returns: <span>str</span> &nbsp;|&nbsp; Deps: <span>pypdf</span></div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — pdf_utils.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="kw">from</span> pypdf <span class="kw">import</span> <span class="cls">PdfReader</span>
+
+<span class="kw">def</span> <span class="fn">extract_text_from_pdf</span>(<span class="prm">file</span>):
+    <span class="str">"""Extract all text from an uploaded PDF file object."""</span>
+    pdf = <span class="cls">PdfReader</span>(file)
+    text = <span class="str">""</span>
+    <span class="kw">for</span> page <span class="kw">in</span> pdf.pages:
+        text += page.<span class="fn">extract_text</span>() <span class="kw">or</span> <span class="str">""</span>
+    <span class="kw">return</span> text</code></pre>
+      </div>
+      <div class="info-box" style="margin-bottom:24px;">
+        <strong>Key detail:</strong> The <code style="font-family:'Fira Code',monospace;font-size:11px;">or ""</code> guard handles pages that return <code style="font-family:'Fira Code',monospace;font-size:11px;">None</code> (e.g., image-only pages with no selectable text). Without it, the string concatenation would raise a TypeError.
+      </div>
+
+      <!-- create_faiss_store_create -->
+      <div class="fn-section-title">create_faiss_store_create</div>
+      <div class="fn-meta">File: <span>App/vectorstore_utils.py</span> &nbsp;|&nbsp; Returns: <span>FAISS vectorstore</span> &nbsp;|&nbsp; Deps: <span>langchain-huggingface, langchain-community, faiss-cpu</span></div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — vectorstore_utils.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="kw">from</span> langchain_huggingface.embeddings <span class="kw">import</span> <span class="cls">HuggingFaceEmbeddings</span>
+<span class="kw">from</span> langchain_community.vectorstores <span class="kw">import</span> <span class="cls">FAISS</span>
+
+<span class="kw">def</span> <span class="fn">create_faiss_store_create</span>(<span class="prm">texts</span>):
+    <span class="str">"""
+    Given a list of text chunks, create and return a FAISS vector store.
+    Downloads all-MiniLM-L6-v2 on first run (~90MB), cached locally.
+    """</span>
+    embeddings = <span class="cls">HuggingFaceEmbeddings</span>(
+        model_name=<span class="str">"sentence-transformers/all-MiniLM-L6-v2"</span>
+    )
+    <span class="kw">return</span> <span class="cls">FAISS</span>.<span class="fn">from_texts</span>(texts, embeddings)</code></pre>
+      </div>
+      <div class="info-box" style="margin-bottom:24px;">
+        <strong>What FAISS.from_texts does internally:</strong> (1) Calls <code style="font-family:'Fira Code',monospace;font-size:11px;">embeddings.embed_documents(texts)</code> to get a list of 384-dim float vectors. (2) Calls <code style="font-family:'Fira Code',monospace;font-size:11px;">faiss.IndexFlatL2(384)</code> to create an L2-distance index. (3) Calls <code style="font-family:'Fira Code',monospace;font-size:11px;">index.add(vectors)</code>. The resulting object wraps both the FAISS index and a docstore mapping.
+      </div>
+
+      <!-- retrive_top_k -->
+      <div class="fn-section-title">retrive_top_k</div>
+      <div class="fn-meta">File: <span>App/vectorstore_utils.py</span> &nbsp;|&nbsp; Returns: <span>List[Document]</span> &nbsp;|&nbsp; Note: <span>intentional typo "retrive" in original code</span></div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — vectorstore_utils.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="kw">def</span> <span class="fn">retrive_top_k</span>(<span class="prm">vecstore</span>: <span class="cls">FAISS</span>, <span class="prm">query</span>: <span class="cls">str</span>, <span class="prm">k</span>: <span class="cls">int</span> = <span class="num">4</span>):
+    <span class="str">"""
+    Embed the query and search FAISS for the k most similar chunks.
+    Returns a list of LangChain Document objects with .page_content.
+    """</span>
+    <span class="kw">return</span> vecstore.<span class="fn">similarity_search</span>(query=query, k=k)</code></pre>
+      </div>
+      <div class="success-box" style="margin-bottom:24px;">
+        <strong>Under the hood:</strong> <code style="font-family:'Fira Code',monospace;font-size:11px;">similarity_search</code> embeds the query string using the same model, then calls <code style="font-family:'Fira Code',monospace;font-size:11px;">faiss.index.search(query_vector, k)</code> — an O(n·d) brute-force L2 scan where n=num_chunks, d=384. Returns Document objects sorted by ascending distance (closest first).
+      </div>
+
+      <!-- get_chat_model -->
+      <div class="fn-section-title">get_chat_model</div>
+      <div class="fn-meta">File: <span>App/chat_utils.py</span> &nbsp;|&nbsp; Returns: <span>ChatGroq instance</span> &nbsp;|&nbsp; Deps: <span>langchain-groq</span></div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — chat_utils.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="kw">from</span> langchain_groq <span class="kw">import</span> <span class="cls">ChatGroq</span>
+
+<span class="kw">def</span> <span class="fn">get_chat_model</span>(<span class="prm">api_key</span>: <span class="cls">str</span>):
+    <span class="str">"""
+    Initialize the Groq LLM client.
+    Stored in st.session_state to avoid re-initializing on each rerun.
+    """</span>
+    <span class="kw">return</span> <span class="cls">ChatGroq</span>(
+        model=<span class="str">"llama-3.3-70b-versatile"</span>,
+        temperature=<span class="num">0.7</span>,
+        api_key=api_key
+    )</code></pre>
+      </div>
+
+      <!-- ask_chat_model -->
+      <div class="fn-section-title">ask_chat_model</div>
+      <div class="fn-meta">File: <span>App/chat_utils.py</span> &nbsp;|&nbsp; Returns: <span>str (LLM response content)</span></div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — chat_utils.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="kw">def</span> <span class="fn">ask_chat_model</span>(<span class="prm">chat_model</span>, <span class="prm">prompt</span>: <span class="cls">str</span>):
+    <span class="str">"""
+    Send a prompt string to the ChatGroq model and return the text response.
+    chat_model.invoke() wraps the string in a HumanMessage internally.
+    """</span>
+    response = chat_model.<span class="fn">invoke</span>(prompt)
+    <span class="kw">return</span> response.content</code></pre>
+      </div>
+
+      <!-- Main RAG loop -->
+      <div class="fn-section-title">Main RAG Loop (main.py)</div>
+      <div class="fn-meta">File: <span>main.py</span> &nbsp;|&nbsp; This is the core pipeline orchestration</div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — main.py (RAG pipeline)</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="cm"># ── STEP 1: Extract text from all uploaded PDFs ──────────────</span>
+all_texts = [<span class="fn">extract_text_from_pdf</span>(f) <span class="kw">for</span> f <span class="kw">in</span> uploaded_files]
+
+<span class="cm"># ── STEP 2: Chunk text ───────────────────────────────────────</span>
+splitter = <span class="cls">RecursiveCharacterTextSplitter</span>(
+    chunk_size=<span class="num">1000</span>,
+    chunk_overlap=<span class="num">200</span>,
+    length_function=<span class="blt">len</span>
+)
+chunks = []
+<span class="kw">for</span> text <span class="kw">in</span> all_texts:
+    chunks.<span class="fn">extend</span>(splitter.<span class="fn">split_text</span>(text))
+
+<span class="cm"># ── STEP 3: Build FAISS index ────────────────────────────────</span>
+vectorstore = <span class="fn">create_faiss_store_create</span>(chunks)
+st.session_state.vectorstore = vectorstore
+
+<span class="cm"># ── STEP 4: Retrieve relevant chunks for user query ──────────</span>
+relevant_docs = <span class="fn">retrive_top_k</span>(vectorstore, user_question)
+context = <span class="str">"\n\n"</span>.<span class="fn">join</span>([doc.page_content <span class="kw">for</span> doc <span class="kw">in</span> relevant_docs])
+
+<span class="cm"># ── STEP 5: Build the system prompt ─────────────────────────</span>
+system_prompt = <span class="str">f"""You are MediChat Pro, an expert medical assistant.
+Answer questions ONLY based on the provided medical documents.
+If the information is not in the documents, clearly state that.
+
+Medical Documents:
+{context}
+
+User Question: {prompt}"""</span>
+
+<span class="cm"># ── STEP 6: Invoke LLM and display response ──────────────────</span>
+response = <span class="fn">ask_chat_model</span>(chat_model, system_prompt)
+st.session_state.messages.<span class="fn">append</span>({<span class="str">"role"</span>: <span class="str">"assistant"</span>, <span class="str">"content"</span>: response})</code></pre>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 6. RAG DEEP DIVE ══════════════════ -->
+    <section class="section" id="deepdive">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2 class="section-title">RAG Pipeline Deep Dive</h2>
+      </div>
+
+      <div class="deep-grid">
+        <div class="deep-card">
+          <div class="deep-card-title">
+            Text Chunking
+            <span class="badge">RecursiveCharacterTextSplitter</span>
+          </div>
+          <p><strong style="color:var(--text);">Why chunk_size=1000?</strong> Balances granularity vs. context. Too small (e.g., 200) → each chunk lacks surrounding context, retrieval is noisy. Too large (e.g., 5000) → fewer chunks, less precise retrieval, hits LLM context limits.</p>
+          <p><strong style="color:var(--text);">Why overlap=200?</strong> Prevents information loss at chunk boundaries. A sentence split between chunk N and N+1 appears in both, so neither chunk is context-orphaned.</p>
+          <p><strong style="color:var(--text);">Why "Recursive"?</strong> Tries to split on <code style="font-family:'Fira Code',monospace;font-size:11px;">["\n\n", "\n", " ", ""]</code> in order — preserving semantic units (paragraphs first, then sentences, then words, then characters as last resort).</p>
+        </div>
+
+        <div class="deep-card">
+          <div class="deep-card-title">
+            all-MiniLM-L6-v2
+            <span class="badge">Embedding Model</span>
+          </div>
+          <p><strong style="color:var(--text);">Size:</strong> 22M parameters — tiny compared to full BERT (110M). Downloads as ~90MB. Runs on CPU in under 1 second per batch.</p>
+          <p><strong style="color:var(--text);">Output:</strong> 384-dimensional dense vectors. Each chunk and each query is mapped to a point in this 384-dim semantic space.</p>
+          <p><strong style="color:var(--text);">Why this model?</strong> Free, no API key, fast on CPU, trained specifically for semantic similarity tasks via contrastive learning (SBERT). Strong performance on medical/scientific text.</p>
+        </div>
+
+        <div class="deep-card">
+          <div class="deep-card-title">
+            FAISS Index
+            <span class="badge">faiss-cpu</span>
+          </div>
+          <p><strong style="color:var(--text);">IndexFlatL2:</strong> Exact nearest neighbor search using Euclidean (L2) distance. No approximation — checks every vector. Fast enough for typical document sizes (&lt;10k chunks).</p>
+          <p><strong style="color:var(--text);">IndexFlatIP:</strong> Uses inner product (cosine similarity when vectors are normalized). MediBot uses L2 via LangChain's default.</p>
+          <p><strong style="color:var(--text);">Scalability:</strong> For larger corpora, use <code style="font-family:'Fira Code',monospace;font-size:11px;">IndexIVFFlat</code> (approximate, with clustering) or <code style="font-family:'Fira Code',monospace;font-size:11px;">IndexHNSW</code> (graph-based ANN).</p>
+        </div>
+
+        <div class="deep-card">
+          <div class="deep-card-title">
+            top-k = 4
+            <span class="badge">Retrieval Config</span>
+          </div>
+          <p><strong style="color:var(--text);">Why 4?</strong> Empirically balances relevance vs. prompt length. With chunk_size=1000 and overlap=200, k=4 injects ~3,200–4,000 characters of context into the prompt — well within Llama's 128K context window.</p>
+          <p><strong style="color:var(--text);">Too low (k=1–2):</strong> May miss relevant context spread across multiple sections. Too high (k=10+): Dilutes the prompt with irrelevant chunks, confuses the LLM.</p>
+        </div>
+
+        <div class="deep-card">
+          <div class="deep-card-title">
+            Temperature = 0.7
+            <span class="badge">LLM Config</span>
+          </div>
+          <p><strong style="color:var(--text);">Range:</strong> 0.0 (deterministic/greedy) to 2.0 (highly random). 0.7 is a standard balanced value.</p>
+          <p><strong style="color:var(--text);">For medical Q&A:</strong> Slightly lower than default (1.0) to reduce hallucination risk, while still allowing fluent, varied responses. Pure factual extraction might use 0.0–0.3; creative rephrasing uses 0.9+.</p>
+        </div>
+
+        <div class="deep-card">
+          <div class="deep-card-title">
+            Groq LLM
+            <span class="badge">llama-3.3-70b-versatile</span>
+          </div>
+          <p><strong style="color:var(--text);">Why Groq?</strong> LPU (Language Processing Unit) hardware gives 500–800 tokens/second inference — ~10× faster than typical GPU endpoints. Free tier available.</p>
+          <p><strong style="color:var(--text);">Why llama-3.3-70b-versatile?</strong> 70B parameter model handles complex medical reasoning. "Versatile" variant is optimized for instruction-following — critical for the context-only constraint in the system prompt.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 7. DATA FLOW ══════════════════════ -->
+    <section class="section" id="dataflow">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2 class="section-title">Data Flow Diagram</h2>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="step-num">01</div>
+          <div class="step-title">User Uploads PDF(s)</div>
+          <div class="step-desc">Streamlit <code class="inline-code">st.file_uploader</code> accepts one or more PDF files. Files are held as <code class="inline-code">UploadedFile</code> objects in memory — no disk I/O.</div>
+          <span class="step-tech">ui.py → main.py</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">02</div>
+          <div class="step-title">Text Extraction</div>
+          <div class="step-desc">Each PDF file is passed to <code class="inline-code">extract_text_from_pdf()</code>. PdfReader iterates all pages, calls <code class="inline-code">page.extract_text()</code>, concatenates to a single string per file.</div>
+          <span class="step-tech">pdf_utils.py</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">03</div>
+          <div class="step-title">Text Chunking</div>
+          <div class="step-desc">All extracted text strings are chunked via <code class="inline-code">RecursiveCharacterTextSplitter</code> (chunk_size=1000, overlap=200). Produces a flat list of string chunks.</div>
+          <span class="step-tech">langchain-text-splitters</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">04</div>
+          <div class="step-title">Embedding Generation</div>
+          <div class="step-desc">All chunks are passed to <code class="inline-code">HuggingFaceEmbeddings</code>. The all-MiniLM-L6-v2 model converts each chunk to a 384-dim float32 vector. Runs on CPU.</div>
+          <span class="step-tech">sentence-transformers</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">05</div>
+          <div class="step-title">FAISS Index Build</div>
+          <div class="step-desc">Vectors are loaded into a <code class="inline-code">faiss.IndexFlatL2</code> index. The LangChain FAISS wrapper also stores the original text in a docstore. Saved to <code class="inline-code">st.session_state</code>.</div>
+          <span class="step-tech">faiss-cpu</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">06</div>
+          <div class="step-title">User Asks Question</div>
+          <div class="step-desc">Question is entered in the Streamlit chat input. Appended to <code class="inline-code">st.session_state.messages</code> as a user turn. Displayed in the chat UI.</div>
+          <span class="step-tech">main.py chat loop</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">07</div>
+          <div class="step-title">Query Embedding + FAISS Search</div>
+          <div class="step-desc">The question is embedded using the same model. <code class="inline-code">similarity_search(query, k=4)</code> finds the 4 nearest chunk vectors by L2 distance.</div>
+          <span class="step-tech">vectorstore_utils.py</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">08</div>
+          <div class="step-title">Context Assembly</div>
+          <div class="step-desc">The 4 retrieved Document objects are joined with double newlines. This context string is injected into the system prompt template alongside the user question.</div>
+          <span class="step-tech">main.py</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">09</div>
+          <div class="step-title">LLM Inference via Groq</div>
+          <div class="step-desc"><code class="inline-code">chat_model.invoke(system_prompt)</code> sends the assembled prompt to Groq's API. Returns an <code class="inline-code">AIMessage</code> object. <code class="inline-code">.content</code> extracts the text.</div>
+          <span class="step-tech">chat_utils.py → Groq API</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="step-num">10</div>
+          <div class="step-title">Response Displayed</div>
+          <div class="step-desc">The response string is appended to <code class="inline-code">st.session_state.messages</code> as an assistant turn. Streamlit rerenders the chat UI, showing the new message.</div>
+          <span class="step-tech">main.py → Streamlit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 8. SESSION STATE ══════════════════ -->
+    <section class="section" id="session">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2 class="section-title">Session State Management</h2>
+      </div>
+
+      <div class="info-box">
+        <strong>Streamlit execution model:</strong> Every user interaction (button click, text input) triggers a full Python script re-run from top to bottom. <code style="font-family:'Fira Code',monospace;font-size:11px;">st.session_state</code> is the only way to persist data between these reruns. Without it, the FAISS index and chat history would be lost on every interaction.
+      </div>
+
+      <div class="state-grid">
+        <div class="state-card">
+          <div class="state-key">st.session_state.messages</div>
+          <div class="state-type">List[Dict[str, str]]</div>
+          <div class="state-desc">Full chat history. Each entry is <code class="inline-code">{"role": "user"|"assistant", "content": "..."}</code>. Rendered with <code class="inline-code">st.chat_message()</code> on each rerun.</div>
+        </div>
+
+        <div class="state-card">
+          <div class="state-key">st.session_state.vectorstore</div>
+          <div class="state-type">langchain_community.FAISS</div>
+          <div class="state-desc">The in-memory FAISS index wrapping all chunk embeddings. Built once on PDF upload, reused for every subsequent question in the session.</div>
+        </div>
+
+        <div class="state-card">
+          <div class="state-key">st.session_state.chat_model</div>
+          <div class="state-type">langchain_groq.ChatGroq</div>
+          <div class="state-desc">The initialized Groq LLM client. Stored so the API key from <code class="inline-code">config.py</code> is only used once to instantiate — not re-read on every rerun.</div>
+        </div>
+
+        <div class="state-card">
+          <div class="state-key">[Implicit] Session lifetime</div>
+          <div class="state-type">Browser tab scoped</div>
+          <div class="state-desc">All state is in-memory and non-persistent. Closing the tab, refreshing, or server restart clears all data. No database, no disk writes.</div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — session state initialization pattern</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="cm"># Standard Streamlit session state initialization pattern</span>
+<span class="kw">if</span> <span class="str">"messages"</span> <span class="kw">not in</span> st.session_state:
+    st.session_state.messages = []
+
+<span class="kw">if</span> <span class="str">"vectorstore"</span> <span class="kw">not in</span> st.session_state:
+    st.session_state.vectorstore = <span class="kw">None</span>
+
+<span class="kw">if</span> <span class="str">"chat_model"</span> <span class="kw">not in</span> st.session_state:
+    st.session_state.chat_model = <span class="fn">get_chat_model</span>(GROQ_API_KEY)</code></pre>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 9. INTERVIEW Q&A ══════════════════ -->
+    <section class="section" id="qa">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <h2 class="section-title">Interview Q&amp;A</h2>
+      </div>
+
+      <div class="purple-box">
+        <strong>Strategy:</strong> For each answer, lead with the high-level concept, then drill into MediBot's specific implementation choices with numbers and technical detail. Interviewers appreciate when you can explain <em>why</em> you made each decision, not just what the code does.
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <span class="qa-q-badge">Q1</span>
+          <span class="qa-q-text">How does the RAG pipeline work in MediBot? Walk me through end to end.</span>
+        </div>
+        <div class="qa-answer">
+          <span class="qa-a-badge">A</span>
+          <div class="qa-a-text">
+            <strong>RAG — Retrieval-Augmented Generation</strong> — grounds the LLM in specific document content rather than its training knowledge.<br><br>
+            In MediBot: (1) User uploads PDFs → <code>pypdf</code> extracts raw text per page. (2) <code>RecursiveCharacterTextSplitter</code> divides text into 1000-char chunks with 200-char overlap. (3) <code>HuggingFaceEmbeddings</code> (all-MiniLM-L6-v2) converts each chunk to a 384-dim vector. (4) All vectors are indexed in a <code>faiss.IndexFlatL2</code> and stored in Streamlit session state. (5) When the user asks a question, the question is embedded with the same model, FAISS returns the top-4 most similar chunks. (6) Those chunks are assembled into a context string and injected into a system prompt that instructs the model to answer <em>only</em> from the provided context. (7) ChatGroq (llama-3.3-70b-versatile) generates the response, which is displayed in the Streamlit chat UI.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <span class="qa-q-badge">Q2</span>
+          <span class="qa-q-text">Why did you choose all-MiniLM-L6-v2 as the embedding model?</span>
+        </div>
+        <div class="qa-answer">
+          <span class="qa-a-badge">A</span>
+          <div class="qa-a-text">
+            Several reasons: <strong>Size and speed</strong> — at 22M parameters (~90MB download), it runs in milliseconds on CPU without any GPU. <strong>Dimension</strong> — 384-dim vectors are compact enough that FAISS search over thousands of chunks is fast. <strong>Quality</strong> — trained via SBERT contrastive learning on semantic similarity tasks; it captures meaning rather than surface-level word overlap, which is critical for medical Q&amp;A where synonyms abound. <strong>Cost</strong> — completely free via HuggingFace, no API key, no per-call fee. <strong>Alternatives</strong>: OpenAI's <code>text-embedding-3-small</code> gives slightly better quality at 1536 dims but costs money; <code>bge-large-en</code> gives higher accuracy at 1024 dims but is 6× slower on CPU.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <span class="qa-q-badge">Q3</span>
+          <span class="qa-q-text">What is FAISS and why use it over alternatives like Pinecone or ChromaDB?</span>
+        </div>
+        <div class="qa-answer">
+          <span class="qa-a-badge">A</span>
+          <div class="qa-a-text">
+            <strong>FAISS</strong> (Facebook AI Similarity Search) is a C++ library with Python bindings for efficient nearest-neighbor search over dense vectors. It supports multiple index types — <code>IndexFlatL2</code> (exact, brute-force L2), <code>IndexIVFFlat</code> (approximate with clustering), <code>IndexHNSW</code> (graph-based ANN).<br><br>
+            MediBot uses <code>faiss-cpu</code> because: (1) No external service — purely in-process, zero latency overhead. (2) No database setup or cloud account required. (3) For document-scale data (&lt;50k chunks), <code>IndexFlatL2</code> exact search is fast enough (&lt;10ms). (4) Perfect fit for session-scoped, disposable indexes that don't need to persist.<br><br>
+            <strong>vs. Pinecone/Weaviate:</strong> Those are managed cloud vector databases — great for production multi-user persistence, but overkill and costly for a single-user prototype. <strong>vs. ChromaDB:</strong> Also in-process and good, but FAISS is more established and the LangChain FAISS integration is mature.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <span class="qa-q-badge">Q4</span>
+          <span class="qa-q-text">How does chunking work? Why chunk_size=1000 and chunk_overlap=200?</span>
+        </div>
+        <div class="qa-answer">
+          <span class="qa-a-badge">A</span>
+          <div class="qa-a-text">
+            <code>RecursiveCharacterTextSplitter</code> splits text hierarchically: it tries <code>"\n\n"</code> (paragraph breaks) first, then <code>"\n"</code> (line breaks), then <code>" "</code> (words), then <code>""</code> (characters as last resort). This preserves semantic units as much as possible.<br><br>
+            <strong>chunk_size=1000:</strong> ~750 words or ~1–2 paragraphs. Small enough for precise retrieval (a 1000-char chunk likely covers one specific topic), large enough to provide meaningful context to the LLM. At this size, a typical 20-page medical PDF produces ~150–200 chunks.<br><br>
+            <strong>chunk_overlap=200:</strong> The last 200 characters of chunk N become the first 200 characters of chunk N+1. This prevents a sentence that spans a boundary from being semantically orphaned — both chunks contain it, so at least one will be retrieved if relevant.<br><br>
+            <strong>Limitation:</strong> Fixed-size chunking doesn't respect semantic boundaries (a paragraph might be split mid-sentence if it exceeds 1000 chars). <strong>Improvement:</strong> Semantic chunking using embedding similarity to detect topic shifts.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <span class="qa-q-badge">Q5</span>
+          <span class="qa-q-text">What does the system prompt for MediChat Pro look like, and why is it designed that way?</span>
+        </div>
+        <div class="qa-answer">
+          <span class="qa-a-badge">A</span>
+          <div class="qa-a-text">
+            The system prompt does three things: (1) <strong>Persona assignment</strong> — "You are MediChat Pro, an expert medical assistant." This primes the model for a formal, precise communication style. (2) <strong>Hard context constraint</strong> — "Answer ONLY based on the provided medical documents." This is the anti-hallucination guardrail; the model is explicitly forbidden from using its training knowledge. (3) <strong>Graceful failure instruction</strong> — "If the information is not in the documents, clearly state that." This prevents confident but fabricated answers.<br><br>
+            The retrieved context and user question are then injected as f-string variables into the prompt. The entire thing is sent as a single string to <code>chat_model.invoke()</code>, which the Groq/LangChain layer wraps in a <code>HumanMessage</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <span class="qa-q-badge">Q6</span>
+          <span class="qa-q-text">How would you improve MediBot for production use?</span>
+        </div>
+        <div class="qa-answer">
+          <span class="qa-a-badge">A</span>
+          <div class="qa-a-text">
+            <strong>Persistence:</strong> Use <code>faiss.write_index(index, "path.index")</code> to save indexes to disk so users don't re-upload documents every session. Add a PostgreSQL or SQLite store for chat history.<br><br>
+            <strong>Multi-user isolation:</strong> Assign each user a unique session ID and namespace their FAISS index and chat history. The current implementation uses a single shared <code>session_state</code>.<br><br>
+            <strong>Security:</strong> Move the API key from <code>config.py</code> to environment variables (<code>python-dotenv</code>) or a secrets manager (AWS Secrets Manager, Streamlit secrets).<br><br>
+            <strong>Retrieval quality:</strong> Add a <strong>re-ranking step</strong> using a cross-encoder (e.g., <code>cross-encoder/ms-marco-MiniLM-L-6-v2</code>) — retrieve top-20 with FAISS, then re-rank to get top-4. Also add <strong>document metadata</strong> (filename, page number) to chunks for citation.<br><br>
+            <strong>Chunking:</strong> Switch to semantic chunking based on embedding similarity to split on topic shifts rather than character counts.<br><br>
+            <strong>UX:</strong> Add streaming responses (<code>chat_model.stream()</code>), source citation display, and confidence scores.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">
+          <span class="qa-q-badge">Q7</span>
+          <span class="qa-q-text">What are the limitations of MediBot in its current form?</span>
+        </div>
+        <div class="qa-answer">
+          <span class="qa-a-badge">A</span>
+          <div class="qa-a-text">
+            <strong>No persistence:</strong> FAISS index and chat history live only in the browser session — refresh = data loss.<br><br>
+            <strong>No multi-user support:</strong> Single Streamlit instance shares session state; concurrent users would interfere. Needs user authentication and per-user namespacing.<br><br>
+            <strong>API key in source code:</strong> <code>config.py</code> is a security risk — the key should be in environment variables and never committed to git.<br><br>
+            <strong>No document preprocessing:</strong> Tables, headers, footers, and multi-column layouts in medical PDFs are extracted as garbled text by <code>pypdf</code>. A production system would use a document AI service (Azure Form Recognizer, AWS Textract, or <code>pdfplumber</code> for table extraction).<br><br>
+            <strong>No reranking:</strong> FAISS retrieval is based purely on embedding similarity — a re-ranker would improve precision.<br><br>
+            <strong>No streaming:</strong> The LLM response appears all at once after the full generation completes, degrading perceived latency for long responses.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 10. IMPROVEMENTS ══════════════════ -->
+    <section class="section" id="improvements">
+      <div class="section-header">
+        <span class="section-num">10</span>
+        <h2 class="section-title">Potential Improvements</h2>
+      </div>
+
+      <ul class="improve-list">
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">FAISS Persistence</strong>
+            Use <code class="inline-code">faiss.write_index(store.index, "medical.index")</code> and <code class="inline-code">faiss.read_index()</code> to save/load indexes across sessions. Pair with a JSON docstore for chunk text.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Streaming LLM Responses</strong>
+            Replace <code class="inline-code">chat_model.invoke()</code> with <code class="inline-code">chat_model.stream()</code> and use <code class="inline-code">st.write_stream()</code> to display tokens as they arrive — dramatically improves perceived speed.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Semantic Chunking</strong>
+            Instead of fixed character counts, use <code class="inline-code">SemanticChunker</code> (LangChain experimental) that splits on embedding similarity drops — preserves topic coherence within chunks.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Cross-Encoder Re-ranking</strong>
+            Retrieve top-20 with FAISS, then re-rank with <code class="inline-code">cross-encoder/ms-marco-MiniLM-L-6-v2</code> to get the most contextually relevant top-4. Significantly improves retrieval precision.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Secure API Key Storage</strong>
+            Move <code class="inline-code">GROQ_API_KEY</code> from <code class="inline-code">config.py</code> to <code class="inline-code">.env</code> file loaded with <code class="inline-code">python-dotenv</code>, or use Streamlit's <code class="inline-code">st.secrets</code> for cloud deployments.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Document Metadata Tracking</strong>
+            Attach filename and page number to each chunk as metadata: <code class="inline-code">FAISS.from_texts(chunks, embeddings, metadatas=[...])</code>. Display citations alongside answers.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Better PDF Parsing</strong>
+            Replace <code class="inline-code">pypdf</code> with <code class="inline-code">pdfplumber</code> for better table extraction, or use <code class="inline-code">unstructured</code> library for layout-aware parsing of multi-column medical documents.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Multi-user Support</strong>
+            Assign UUID per user session, store vectorstores and chat history in a database (PostgreSQL + pgvector as an alternative to FAISS), and add authentication via <code class="inline-code">streamlit-authenticator</code>.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Hybrid Search</strong>
+            Combine FAISS dense retrieval with BM25 keyword search (sparse retrieval). Hybrid search handles cases where exact medical term matching (drug names, ICD codes) outperforms semantic similarity.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong style="color:var(--text);display:block;margin-bottom:3px;">Evaluation Pipeline</strong>
+            Add RAGAS (RAG Assessment) metrics — answer faithfulness, context precision, context recall — to objectively measure and tune retrieval and generation quality.
+          </div>
+        </li>
+      </ul>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">python — streaming response example (improvement)</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="cm"># Current (blocking): waits for full response before display</span>
+response = <span class="fn">ask_chat_model</span>(chat_model, system_prompt)
+st.<span class="fn">markdown</span>(response)
+
+<span class="cm"># Improved (streaming): tokens appear as generated</span>
+<span class="kw">with</span> st.<span class="fn">chat_message</span>(<span class="str">"assistant"</span>):
+    stream = chat_model.<span class="fn">stream</span>(system_prompt)
+    response = st.<span class="fn">write_stream</span>(
+        chunk.content <span class="kw">for</span> chunk <span class="kw">in</span> stream
+    )
+st.session_state.messages.<span class="fn">append</span>({
+    <span class="str">"role"</span>: <span class="str">"assistant"</span>, <span class="str">"content"</span>: response
+})</code></pre>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ 11. DEPLOYMENT ════════════════════ -->
+    <section class="section" id="deployment">
+      <div class="section-header">
+        <span class="section-num">11</span>
+        <h2 class="section-title">Deployment</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Local Development</div>
+          <ol class="deploy-steps">
+            <li>Clone the repository and <code>cd</code> into the project folder</li>
+            <li>Create a virtual environment: <code>python -m venv .venv</code></li>
+            <li>Activate: <code>source .venv/bin/activate</code> (Linux/Mac) or <code>.venv\Scripts\activate</code> (Windows)</li>
+            <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
+            <li>Set API key in <code>App/config.py</code> or as env var <code>GROQ_API_KEY</code></li>
+            <li>Run the app: <code>streamlit run main.py</code></li>
+            <li>Open browser at <code>http://localhost:8501</code></li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-title">Cloud Deployment (Streamlit Community Cloud)</div>
+          <ol class="deploy-steps">
+            <li>Push code to a public GitHub repository</li>
+            <li>Go to <code>share.streamlit.io</code> and sign in with GitHub</li>
+            <li>Click "New app" → select repo and <code>main.py</code> as entrypoint</li>
+            <li>Add <code>GROQ_API_KEY</code> in the Secrets section (<code>st.secrets</code>)</li>
+            <li>Update <code>config.py</code> to use <code>st.secrets["GROQ_API_KEY"]</code></li>
+            <li>Deploy — free tier available, auto-restarts on inactivity</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="fn-section-title" style="margin-top:8px;">Requirements</div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">text — requirements.txt</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="cm"># Core UI</span>
+streamlit>=1.35.0
+
+<span class="cm"># LangChain ecosystem</span>
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langchain-text-splitters>=0.2.0
+langchain-groq>=0.1.0
+langchain-huggingface>=0.0.3
+
+<span class="cm"># Embeddings & Vector Search</span>
+sentence-transformers>=2.7.0
+faiss-cpu>=1.8.0
+
+<span class="cm"># PDF parsing</span>
+pypdf>=4.0.0
+
+<span class="cm"># Numerical</span>
+numpy>=1.26.0</code></pre>
+      </div>
+
+      <div class="success-box">
+        <strong>Python version:</strong> Requires Python 3.10 or higher. The <code style="font-family:'Fira Code',monospace;font-size:11px;">sentence-transformers</code> library uses PyTorch under the hood — it will auto-install <code style="font-family:'Fira Code',monospace;font-size:11px;">torch</code> (CPU-only build) if not present. On first run, <code style="font-family:'Fira Code',monospace;font-size:11px;">all-MiniLM-L6-v2</code> is downloaded from HuggingFace Hub (~90MB) and cached in <code style="font-family:'Fira Code',monospace;font-size:11px;">~/.cache/huggingface/</code>.
+      </div>
+
+      <div class="fn-section-title">Environment Variables</div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span class="code-lang">bash — .env (recommended approach)</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code><span class="cm"># .env file — add to .gitignore!</span>
+<span class="prm">GROQ_API_KEY</span>=<span class="str">gsk_your_api_key_here</span>
+
+<span class="cm"># Load in config.py:</span>
+<span class="cm"># from dotenv import load_dotenv; import os</span>
+<span class="cm"># load_dotenv()</span>
+<span class="cm"># GROQ_API_KEY = os.environ["GROQ_API_KEY"]</span></code></pre>
+      </div>
+
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ── BACK TO TOP ───────────────────────────────────────────── -->
+<button id="back-top" onclick="scrollToTop()" title="Back to top">↑</button>
+
+<script>
+  // ── COPY BUTTON ─────────────────────────────────────────────
+  function copyCode(btn) {
+    const pre = btn.closest('.code-wrap').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // ── BACK TO TOP ──────────────────────────────────────────────
+  const backTop = document.getElementById('back-top');
+  const mainEl  = document.getElementById('main');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backTop.classList.add('visible');
+    } else {
+      backTop.classList.remove('visible');
+    }
+  });
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── ACTIVE NAV HIGHLIGHTING ──────────────────────────────────
+  const sections  = document.querySelectorAll('.section');
+  const navLinks  = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const id = entry.target.getAttribute('id');
+        const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, {
+    root: null,
+    rootMargin: '-10% 0px -80% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ── SMOOTH SCROLL FOR NAV LINKS ──────────────────────────────
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
